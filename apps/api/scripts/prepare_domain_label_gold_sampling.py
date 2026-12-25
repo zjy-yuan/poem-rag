@@ -5,6 +5,7 @@ import asyncio
 import json
 import sys
 from collections import Counter
+from collections.abc import Collection
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -29,10 +30,12 @@ async def prepare_sampling_manifest(
     count: int,
     seed: str,
     excluded_external_ids: set[str],
+    excluded_content_hashes: Collection[str] = (),
+    manifest_version: str | None = None,
 ) -> DomainLabelSamplingManifest:
     from app.core.config import get_settings
     from app.db.session import create_database_engine, create_session_factory
-    from app.evaluation.domain_label_sampling import DomainLabelSamplingPreparer
+    from app.evaluation.domain_label_sampling import MANIFEST_VERSION, DomainLabelSamplingPreparer
 
     settings = get_settings()
     engine = create_database_engine(settings)
@@ -44,17 +47,20 @@ async def prepare_sampling_manifest(
                 count=count,
                 seed=seed,
                 excluded_external_ids=excluded_external_ids,
+                excluded_content_hashes=excluded_content_hashes,
+                manifest_version=manifest_version or MANIFEST_VERSION,
             )
     finally:
         await engine.dispose()
 
 
-def _load_excluded_external_ids(path: Path) -> set[str]:
+def _load_exclusions(path: Path) -> tuple[set[str], set[str]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     records = payload.get("records") if isinstance(payload, dict) else None
     if not isinstance(records, list):
         raise ValueError(f"排除文件缺少 records 列表: {path}")
     external_ids: set[str] = set()
+    content_hashes: set[str] = set()
     for index, record in enumerate(records, start=1):
         if not isinstance(record, dict):
             raise ValueError(f"排除文件第 {index} 条记录不是对象: {path}")
@@ -62,7 +68,10 @@ def _load_excluded_external_ids(path: Path) -> set[str]:
         if not isinstance(external_id, str) or not external_id.strip():
             raise ValueError(f"排除文件第 {index} 条记录缺少 external_id: {path}")
         external_ids.add(external_id.strip())
-    return external_ids
+        content_hash = record.get("expected_source_content_hash") or record.get("content_hash")
+        if isinstance(content_hash, str):
+            content_hashes.add(content_hash)
+    return external_ids, content_hashes
 
 
 def _format_summary(manifest: DomainLabelSamplingManifest) -> str:
@@ -98,11 +107,12 @@ def main() -> None:
     parser.add_argument("--source-key", default=DEFAULT_SOURCE_KEY)
     parser.add_argument("--count", type=int, default=DEFAULT_COUNT)
     parser.add_argument("--seed", default=DEFAULT_SEED)
+    parser.add_argument("--manifest-version")
     parser.add_argument(
         "--exclude",
         type=Path,
-        default=DEFAULT_EXCLUDE,
-        help="Frozen gold dataset whose external_id values must be excluded.",
+        action="append",
+        help="Exclude source IDs and content hashes from a frozen dataset. Repeat as needed.",
     )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
@@ -111,13 +121,20 @@ def main() -> None:
         parser.error("--count 必须大于等于 4")
 
     try:
-        excluded_external_ids = _load_excluded_external_ids(args.exclude)
+        excluded_external_ids: set[str] = set()
+        excluded_content_hashes: set[str] = set()
+        for path in args.exclude or [DEFAULT_EXCLUDE]:
+            ids, hashes = _load_exclusions(path)
+            excluded_external_ids.update(ids)
+            excluded_content_hashes.update(hashes)
         manifest = asyncio.run(
             prepare_sampling_manifest(
                 source_key=args.source_key,
                 count=args.count,
                 seed=args.seed,
                 excluded_external_ids=excluded_external_ids,
+                excluded_content_hashes=excluded_content_hashes,
+                manifest_version=args.manifest_version,
             )
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -47,7 +47,7 @@ def _load_annotation(path: Path) -> DomainLabelAnnotationDraft:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Create or validate the offline workspace for the domain-label v2 "
+            "Create or validate the offline workspace for "
             "independent manual annotation. This command never calls a model and "
             "never reads or writes MySQL."
         )
@@ -90,7 +90,11 @@ def main() -> None:
             )
             _write_new_file(
                 args.review_output,
-                workspace.export_review_markdown(),
+                workspace.export_review_markdown(
+                    args.annotation.relative_to(PROJECT_ROOT)
+                    if args.annotation.is_relative_to(PROJECT_ROOT)
+                    else args.annotation
+                ),
             )
             summary = workspace.validate(draft)
             print(format_annotation_validation_summary(summary))

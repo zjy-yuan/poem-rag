@@ -5,9 +5,10 @@ from dataclasses import dataclass
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.text import normalize_lookup
+from app.core.text import evidence_range_issue, normalize_lookup, sha256_text
 from app.models.domain_label import (
     DomainLabel,
+    DomainLabelGenerationMethod,
     DomainLabelReviewStatus,
     PoemVersionDomainLabel,
 )
@@ -100,7 +101,8 @@ class DomainLabelImportService:
         *,
         dry_run: bool,
     ) -> DomainLabelImportRecordResult:
-        resolved = await self._resolve_record(dataset, record)
+        lock_version = record.expected_version_id is not None and not dry_run
+        resolved = await self._resolve_record(dataset, record, lock_version=lock_version)
         created_labels = 0
         unchanged_labels = 0
 
@@ -109,6 +111,7 @@ class DomainLabelImportService:
                 poem_version_id=resolved.version.id,
                 label_id=item.label.id,
                 origin_ref=item.origin_ref,
+                for_update=lock_version,
             )
             if existing is not None:
                 unchanged_labels += 1
@@ -153,6 +156,8 @@ class DomainLabelImportService:
         self,
         dataset: DomainLabelImportDataset,
         record: DomainLabelImportRecord,
+        *,
+        lock_version: bool,
     ) -> _ResolvedRecord:
         source = await self.session.scalar(
             select(PoemSource).where(
@@ -170,9 +175,31 @@ class DomainLabelImportService:
         if poem is None:
             raise ValueError(f"来源关联的诗词不存在: poem_id={source.poem_id}")
 
-        version = await self.repository.get_current_version(poem.id)
+        version = await self.repository.get_current_version(poem.id, for_update=lock_version)
         if version is None:
             raise ValueError(f"诗词当前版本不存在: poem_id={poem.id}")
+
+        if record.expected_version_id is not None:
+            content = version.snapshot.get("content")
+            if (
+                version.id != record.expected_version_id
+                or not isinstance(content, str)
+                or sha256_text(content) != record.expected_content_hash
+            ):
+                raise ValueError(
+                    f"候选与当前版本或正文哈希不一致: external_id={record.external_id}"
+                )
+            if dataset.generation_method == DomainLabelGenerationMethod.AI:
+                lines = content.splitlines()
+                for item in record.labels:
+                    issue = evidence_range_issue(
+                        lines, item.line_start or 0, item.line_end or 0, item.evidence_text or ""
+                    )
+                    if issue is not None:
+                        raise ValueError(
+                            f"候选证据校验失败: external_id={record.external_id} "
+                            f"label={item.name} reason={issue}"
+                        )
 
         labels: list[_ResolvedLabel] = []
         seen: set[tuple[int, str]] = set()

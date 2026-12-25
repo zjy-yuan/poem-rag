@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from app.core.text import sha256_text
 from app.db.seed import seed_domain_labels
 from app.models.domain_label import (
     DomainLabel,
@@ -304,6 +305,55 @@ def test_domain_label_import_is_idempotent_and_preserves_review(
     refreshed = portal.call(_load_assignments, session_factory)
     assert [row[3] for row in refreshed] == ["approved", "rejected"]
     assert len(refreshed) == 2
+
+
+def test_bound_ai_candidates_preflight_replay_and_reject_drift(client: TestClient) -> None:
+    session_factory = client.app.state.session_factory
+    portal = client.portal
+    assert portal is not None
+    poem_id = portal.call(_prepare_corpus, session_factory)
+    version_id = portal.call(_load_current_version_id, session_factory, poem_id)
+    corpus = _corpus_dataset()
+    content_hash = sha256_text(corpus.records[0].content)
+    payload = _label_payload(
+        generation_method="ai", model_name="deepseek-flash", task_version="pilot-v1"
+    )
+    record = payload["records"][0]
+    record.update(expected_version_id=version_id, expected_content_hash=content_hash)
+    dataset = DomainLabelImportDataset.model_validate(payload)
+
+    record["expected_content_hash"] = "0" * 64
+    wrong_hash = DomainLabelImportDataset.model_validate(payload)
+    report = portal.call(_import_labels, session_factory, wrong_hash, True)
+    assert report.failed_records == 1
+    assert "版本或正文哈希不一致" in report.records[0].message
+
+    record["expected_content_hash"] = content_hash
+    record["labels"][0]["line_start"] = 0
+    bad_quote = DomainLabelImportDataset.model_validate(payload)
+    report = portal.call(_import_labels, session_factory, bad_quote)
+    assert report.failed_records == 1
+    assert "invalid_line_range" in report.records[0].message
+    assert portal.call(_load_assignments, session_factory) == []
+
+    assert portal.call(_import_labels, session_factory, dataset, True).created_assignments == 2
+    assert portal.call(_load_assignments, session_factory) == []
+    assert portal.call(_import_labels, session_factory, dataset).created_assignments == 2
+    assert portal.call(_import_labels, session_factory, dataset).unchanged_assignments == 2
+    response = client.get(f"/api/v1/poems/{poem_id}/domain-labels").json()
+    assert response["data"] == []
+
+    async def rename() -> None:
+        corpus.records[0].title = "静夜思（校订）"
+        async with session_factory() as session:
+            update = await CorpusImportService(session).import_dataset(corpus)
+            assert update.updated_records == 1
+
+    portal.call(rename)
+    report = portal.call(_import_labels, session_factory, dataset)
+    assert report.failed_records == 1
+    assert "版本或正文哈希不一致" in report.records[0].message
+    assert {row[6] for row in portal.call(_load_assignments, session_factory)} == {version_id}
 
 
 def test_domain_label_import_isolates_failed_records(client: TestClient) -> None:

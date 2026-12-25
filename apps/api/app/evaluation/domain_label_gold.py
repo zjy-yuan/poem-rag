@@ -119,7 +119,7 @@ class DomainLabelGoldEvaluator:
                 ):
                     predicted_records_by_dimension[dimension].add(record.external_id)
 
-        metrics = self._build_metrics(gold_by_dimension, predicted_by_dimension)
+        metrics = build_domain_label_metrics(gold_by_dimension, predicted_by_dimension)
         dimension_coverage: dict[str, DomainLabelGoldDimensionCoverage] = {}
         for dimension in DIMENSIONS:
             target_count = dataset.target_record_counts[DomainLabelDimension(dimension)]
@@ -430,60 +430,60 @@ class DomainLabelGoldEvaluator:
                         f"line_end={evidence.line_end} line_count={line_count}"
                     )
 
-    @staticmethod
-    def _build_metrics(
-        gold_by_dimension: dict[str, set[tuple[str, int]]],
-        predicted_by_dimension: dict[str, set[tuple[str, int]]],
-    ) -> DomainLabelMetricSummary:
-        dimension_metrics: dict[str, DomainLabelDimensionMetric] = {}
-        total_tp = total_fp = total_fn = 0
-        macro_precision: list[float] = []
-        macro_recall: list[float] = []
-        macro_f1: list[float] = []
-        for dimension in DIMENSIONS:
-            gold = gold_by_dimension.get(dimension, set())
-            predicted = predicted_by_dimension.get(dimension, set())
-            values = _metric_values(gold, predicted)
-            dimension_metrics[dimension] = DomainLabelDimensionMetric(
-                dimension=dimension,
-                **values.model_dump(),
-            )
-            total_tp += values.true_positive
-            total_fp += values.false_positive
-            total_fn += values.false_negative
-            if values.gold_count:
-                macro_precision.append(values.precision)
-                macro_recall.append(values.recall)
-                macro_f1.append(values.f1)
 
-        micro = _metric_from_counts(total_tp, total_fp, total_fn)
-        macro_count = len(macro_precision)
-        macro = DomainLabelMetricValues(
-            true_positive=total_tp,
-            false_positive=total_fp,
-            false_negative=total_fn,
-            gold_count=sum(item.gold_count for item in dimension_metrics.values()),
-            predicted_count=sum(
-                item.predicted_count for item in dimension_metrics.values()
-            ),
-            precision=(
-                round(sum(macro_precision) / macro_count, 6)
-                if macro_count
-                else 0.0
-            ),
-            recall=(
-                round(sum(macro_recall) / macro_count, 6)
-                if macro_count
-                else 0.0
-            ),
-            f1=round(sum(macro_f1) / macro_count, 6) if macro_count else 0.0,
+def build_domain_label_metrics[LabelKey](
+    gold_by_dimension: dict[str, set[tuple[str, LabelKey]]],
+    predicted_by_dimension: dict[str, set[tuple[str, LabelKey]]],
+) -> DomainLabelMetricSummary:
+    dimension_metrics: dict[str, DomainLabelDimensionMetric] = {}
+    total_tp = total_fp = total_fn = 0
+    macro_precision: list[float] = []
+    macro_recall: list[float] = []
+    macro_f1: list[float] = []
+    for dimension in DIMENSIONS:
+        gold = gold_by_dimension.get(dimension, set())
+        predicted = predicted_by_dimension.get(dimension, set())
+        values = _metric_values(gold, predicted)
+        dimension_metrics[dimension] = DomainLabelDimensionMetric(
+            dimension=dimension,
+            **values.model_dump(),
         )
-        return DomainLabelMetricSummary(
-            micro=micro,
-            macro=macro,
-            macro_dimension_count=macro_count,
-            dimensions=dimension_metrics,
-        )
+        total_tp += values.true_positive
+        total_fp += values.false_positive
+        total_fn += values.false_negative
+        if values.gold_count:
+            macro_precision.append(values.precision)
+            macro_recall.append(values.recall)
+            macro_f1.append(values.f1)
+
+    micro = _metric_from_counts(total_tp, total_fp, total_fn)
+    macro_count = len(macro_precision)
+    macro = DomainLabelMetricValues(
+        true_positive=total_tp,
+        false_positive=total_fp,
+        false_negative=total_fn,
+        gold_count=sum(item.gold_count for item in dimension_metrics.values()),
+        predicted_count=sum(
+            item.predicted_count for item in dimension_metrics.values()
+        ),
+        precision=(
+            round(sum(macro_precision) / macro_count, 6)
+            if macro_count
+            else 0.0
+        ),
+        recall=(
+            round(sum(macro_recall) / macro_count, 6)
+            if macro_count
+            else 0.0
+        ),
+        f1=round(sum(macro_f1) / macro_count, 6) if macro_count else 0.0,
+    )
+    return DomainLabelMetricSummary(
+        micro=micro,
+        macro=macro,
+        macro_dimension_count=macro_count,
+        dimensions=dimension_metrics,
+    )
 
 
 def format_domain_label_gold_report(report: DomainLabelGoldEvaluationReport) -> str:
@@ -592,9 +592,9 @@ def _line_ranges_overlap(
     return max(left_start, right_start) <= min(left_end, right_end)
 
 
-def _metric_values(
-    gold: set[tuple[str, int]],
-    predicted: set[tuple[str, int]],
+def _metric_values[LabelKey](
+    gold: set[tuple[str, LabelKey]],
+    predicted: set[tuple[str, LabelKey]],
 ) -> DomainLabelMetricValues:
     return _metric_from_counts(
         true_positive=len(gold & predicted),

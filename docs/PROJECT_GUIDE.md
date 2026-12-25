@@ -1,25 +1,15 @@
 # 项目说明与代码导览
 
 > 项目：Poem RAG  
-> 文档状态：当前实现快照 v0.9.0-performance-concurrency
-> 更新日期：2026-09-27
-> 说明：本文件描述“现在是什么”，目标接口见 `FRONTEND_BACKEND_CONTRACT.md`
+> 更新日期：2026-12-11
+>
+> 初次阅读先看第 1–5 节。第 6 节起可按数据模型、页面、功能状态和验证命令查阅。
 
 ## 1. 一句话说明
 
-Poem RAG 是一个面向诗词领域的全栈知识库与智能问答项目。当前版本已经完成用户、权限、诗词目录、会话持久化、带引用 SSE 问答和最小 LangGraph RAG 闭环，正在继续增强真实向量链路、检索策略和生成质量评估。
+Poem RAG 是一个支持古诗词浏览、检索和带原文引用问答的全栈系统。用户可以按标题、作者或正文找诗，也可以在会话中用自然语言提问，查看回答引用了哪些原句或注释。
 
-它当前更准确的定位是：
-
-**诗词管理与浏览平台 + RAG 开发底座。**
-
-当前问答已经接入带条件路由的 LangGraph，流程为
-`rewrite -> retrieve -> assess -> generate|refuse -> validate`。在线检索使用
-`expanded-lexical-v1 + Dense + RRF`，公开策略名为 `hybrid-rrf-v1`；Qdrant 或
-Embedding 基础设施故障时降级到 `expanded-lexical-v1`。`assess` 已接入 DeepSeek
-非流式 JSON 结构化判定，Provider 已完成真实 `deepseek-chat` 流式与 JSON 烟测，
-并完成真实 MySQL + SSE 基础在线联调：有证据问题返回带引用回答，无答案问题稳定拒答
-且不产生引用。后续设计和实现不能把评估中能力或规划能力写成生产已实现成果。
+可以沿三条路径理解整个项目。**在线请求**负责浏览、搜索和问答。**语料与索引**把作品变成可供检索的证据，并管理证据的版本。**离线评估与审核**检查回答质量、定位性能退化，并为人工审核提供带证据的标签候选。
 
 ## 2. 用户与核心流程
 
@@ -35,43 +25,35 @@ Embedding 基础设施故障时降级到 `expanded-lexical-v1`。`assess` 已接
 8. 登录用户提交诗词问题，实时接收检索状态、回答增量、引用和完成事件。
 9. 用户重新打开会话时读取已持久化的消息与引用快照。
 
-后续目标流程：
-
-1. 用户用自然语言查询出处、句意、意象、主题和相似诗句。
-2. 系统检索诗句、整首作品、注释和赏析等证据。
-3. 系统基于证据生成回答，展示原文引用和来源。
-4. 证据不足时明确拒答或要求澄清，不编造出处和赏析。
-5. 开发者用固定评估集比较切块、Embedding、检索、重排和生成策略。
+开发者可以从文件导入语料、重建索引，使用固定题集评估检索、生成与引用，也能在后台处理版本化的领域标签。
 
 ## 3. 当前架构
 
 ```mermaid
 flowchart LR
-    B[Vue 3 浏览器应用] -->|HTTP / JSON| A[FastAPI /api/v1]
-    A --> D[依赖与权限]
-    D --> S[Service 业务用例]
-    S --> R[Repository]
-    R --> M[(MySQL 8)]
-    A --> C[(Redis 7 / Embedding Cache)]
-    A --> Q[(Qdrant)]
-    A --> G[LangGraph 条件路由问答]
-    G -->|expanded-lexical-v1 + Dense + RRF| M
-    G -->|基础设施故障时降级| M
-    G -->|证据不足| X[稳定拒答]
-    G -. 调用生成模型 .-> P[DeepSeek Chat]
-    A -. 在线 Dense/Hybrid 检索 .-> Q
-    A -. 内部向量化 .-> E[Qwen Embedding]
+    W["Vue 3 浏览器"] -->|"HTTP 请求"| A["FastAPI 路由和权限"]
+    A --> S["业务服务"]
+    S -->|"目录、账号、会话"| M[("MySQL")]
+    S -->|"问答"| G["LangGraph"]
+    G --> H["词法 + 向量 + RRF"]
+    H -->|"词法与可见性回查"| M
+    H -->|"向量召回"| Q[("Qdrant")]
+    H -->|"问题向量"| E["Qwen Embedding"]
+    G -->|"可答性判断和生成"| D["DeepSeek Chat"]
+    S -->|"回答增量、引用和状态"| W
+    C["语料导入 CLI"] -->|"写入作品和版本"| M
+    B["索引 CLI"] --> I["索引服务"]
+    S -.->|"索引任务（可选）"| R[("Redis Broker")]
+    R -.-> T["Celery Worker"]
+    T --> I
+    I -->|"切块和发布索引版本"| M
+    I -->|"切块向量"| E
+    I -->|"写入向量"| Q
 ```
 
-当前架构选择：
+后端采用**模块化单体**。FastAPI 负责请求与权限，Service 组织用例，Repository 负责数据库访问，Provider 封装外部模型和向量库。队列开启时，Celery Worker 在独立进程中执行索引任务，复用同一套索引服务。
 
-1. 采用模块化单体，暂不拆微服务。
-2. MySQL 是用户、权限和诗词业务数据的唯一事实来源。
-3. Redis 用于健康检查，并已提供默认关闭的 Embedding 精确缓存；限流、短期状态和任务基础设施仍待后续接入。
-4. Qwen Embedding Provider、Qdrant 最小索引闭环、Dense/Hybrid/查询改写检索和 DeepSeek Chat Provider 已实现；固定来源语料已扩展到 1000 首并完成真实索引。加权 RRF v2 在 v1 检索回归集上，在线组合达到 50/50；在第二批独立 holdout v2 上，在线组合从 40/46 提升到 45/46，生成 holdout 从 24/26 提升到 26/26。第三批独立 holdout v3 上，在线检索为 45/46、Recall@5 `1.0`、MRR `0.929825`，生成为 25/26、拒答 `10/10`。在线问答使用 `expanded-lexical-v1 + Dense + RRF`，并通过 `CHAT_DENSE_MIN_SCORE=0.60` 控制 Dense 候选下限：`poem`/`line` 主文本允许 `0.02` 容差，`note` 仍严格使用该阈值。Qdrant 或 Embedding 构造失败时降级到 `expanded-lexical-v1`，运行期仅对 `EMBEDDING_PROVIDER_ERROR` 和 `VECTOR_STORE_ERROR` 降级。Dense 门槛只能防跨域漂移，领域内“话题命中、答案缺失”的样本由 `assess` 节点通过 LLM 结构化输出判定；判定失败时 fail-open 继续生成，引用校验仍作为兜底。在线图同时记录各阶段内部耗时，`CHAT_QUERY_VARIANT_LIMIT=8` 限制查询扩展分支；指标只进入服务端日志，不改变公开 SSE。在线检索进一步复用进程级 Embedding 与 Qdrant 客户端，并把一次查询的全部变体合并为一次 Embedding 调用；同一 v2 回归集下检索质量不变，平均延迟从 `874.575 ms` 降到 `483.760 ms`。
-5. Embedding 精确缓存已实现为可选的 `EmbeddingCacheStore` 组合层，默认关闭。缓存键包含原始文本、模型、配置维度和用途，批内去重；Redis 连接、读写、反序列化或配置初始化失败时回退真实 Provider，不改变向量检索可用性。
-6. FastAPI Router 只处理 HTTP 映射，业务状态变化放在 Service，数据访问放在 Repository。
-7. MySQL 保存会话、消息和引用快照；SSE 只负责传输过程状态，不成为长期数据源。
+**MySQL 决定什么数据可读。** 它保存作品、内容版本、索引运行、会话和引用快照。Qdrant 根据向量找相似证据，候选需要回查 MySQL，确认作品及切块仍然可见。Redis 可用作 Celery broker 和 Embedding 精确缓存，两项能力均默认关闭。
 
 ## 4. 仓库结构
 
@@ -81,6 +63,9 @@ poem_project/
 │  ├─ api/                    FastAPI 异步后端
 │  │  ├─ app/
 │  │  │  ├─ api/              路由与依赖
+│  │  │  ├─ ai/               LangGraph 问答图与外部服务适配
+│  │  │  ├─ tasks/            Celery 索引执行与补偿扫描
+│  │  │  ├─ evaluation/       离线检索、生成和标签评估
 │  │  │  ├─ core/             配置、错误、安全、响应、日志上下文
 │  │  │  ├─ db/               数据库会话、Base、种子
 │  │  │  ├─ models/           SQLAlchemy ORM 模型
@@ -88,6 +73,7 @@ poem_project/
 │  │  │  ├─ schemas/          Pydantic 请求与响应
 │  │  │  └─ services/         业务用例与事务编排
 │  │  ├─ migrations/          Alembic 迁移
+│  │  ├─ scripts/             导入、索引、评估、对账和烟测
 │  │  └─ tests/               后端测试
 │  └─ web/                    Vue 3 前端
 │     └─ src/
@@ -101,11 +87,34 @@ poem_project/
 │        ├─ types/            API 类型
 │        └─ views/            页面
 ├─ docs/                      项目文档
+├─ data/                      导入样例、评估题集和报告、查询扩展词表
+├─ scripts/                   仓库级验证入口
+├─ .github/workflows/         持续集成
 ├─ .env.example               环境变量模板
 └─ README.md                  启动入口
 ```
 
-## 5. 后端请求如何流转
+## 5. 沿数据走一遍
+
+### 5.1 一首诗怎样变成可检索证据
+
+管理员或导入脚本写入作品和来源，作品修改形成内容快照 `PoemVersion`。结构切块将同一版本拆为整首、诗句和注释等证据，Qwen 为文本生成向量，索引服务把向量写入 Qdrant，并在 MySQL 记录切块、向量关联和索引运行。
+
+**内容版本记录作品写了什么，索引运行记录这版内容怎样被处理。** 新索引构建完成后，再切换 MySQL 中的 `active_index_run_id`。读侧按生效指针筛选证据，避免读到构建中的分片。索引可由 CLI 执行，也可启用 Celery 异步执行。可从 [语料导入脚本](../apps/api/scripts/import_corpus.py)、[切块服务](../apps/api/app/services/chunking.py) 和 [索引发布设计](features/20260927-active-index-publication.md) 开始看。
+
+### 5.2 一次提问怎样变成带引用回答
+
+1. [ChatView.vue](../apps/web/src/views/ChatView.vue) 提交问题，前端通过 `POST /api/v1/conversations/{conversation_id}/messages:stream` 读取 SSE。后端校验登录身份及会话所有权，由 [ChatService](../apps/api/app/services/chat.py) 准备历史和消息状态。
+2. [LangGraph 问答图](../apps/api/app/ai/graphs/rag.py) 按 `rewrite → retrieve → assess → generate 或 refuse → validate` 执行。查询扩展补充相关词，词法检索寻找字面命中，向量检索寻找语义近似内容，RRF 用两路名次融合结果。向量依赖出现受支持的故障时回退到扩展词法检索。
+3. 有证据时，系统先判定证据能否回答问题，随后生成或拒答。生成时持续发送文本增量，并把合法引用解析到检索证据。最终校验通过后，保存回答与引用快照，再发送完成事件。重开会话时，页面从 MySQL 读取历史。
+
+### 5.3 一次改动怎样验证
+
+评估脚本读入 `data/eval/` 的题集并调用检索服务或问答图，再把逐题结果、失败类型和指标写入报告。检索看目标证据能否召回及排序，生成看事实、引用和拒答，性能看分阶段耗时及首字延迟。已参与诊断的题集用于回归，评估新策略的泛化表现需要新题。[检索评估](../apps/api/scripts/evaluate_retrieval.py) · [生成评估](../apps/api/scripts/evaluate_generation.py)
+
+领域标签独立走采样、人工盲标、离线预测、证据核验和人工审核。候选与作品版本、正文哈希绑定。获批标签可在作品详情读取，在线检索排序仍使用现有混合策略。[标签试点](features/20261211-domain-label-review-pilot.md)
+
+### 5.4 普通目录请求怎样流转
 
 以“公开诗词列表”为例：
 
@@ -133,7 +142,7 @@ GET /api/v1/poems
 | `models/` | 表结构、关系和持久化字段 | HTTP 和页面逻辑 |
 | `core/` | 配置、错误、安全、统一响应 | 某个具体业务用例 |
 
-### 5.1 鉴权与权限
+### 5.5 鉴权与权限
 
 1. 访问令牌通过 `Authorization: Bearer <token>` 发送。
 2. Refresh Token 使用 HttpOnly Cookie，并在刷新时轮换。
@@ -141,9 +150,9 @@ GET /api/v1/poems
 4. `require_admin` 在用户身份之上校验管理员角色。
 5. 前端路由守卫只决定是否展示页面，后端始终做最终授权。
 
-### 5.2 统一响应
+### 5.6 统一响应
 
-普通 JSON 接口使用统一 Envelope；`204`、文件和后续 SSE 流式接口属于例外。前端类型和错误码以 `FRONTEND_BACKEND_CONTRACT.md` 为准。
+普通 JSON 接口使用统一响应结构。`204`、文件和 SSE 流式接口使用各自的响应形式。前端类型和错误码见 [前后端契约](FRONTEND_BACKEND_CONTRACT.md)。
 
 ## 6. 当前数据模型
 
@@ -193,36 +202,9 @@ erDiagram
 2. `messages`：用户/助手消息、流式状态、模型、延迟和错误码。
 3. `message_citations`：回答引用的作品、版本、注释、chunk、文本和排名快照。
 
-领域标签治理已经实现 `domain_labels`、`domain_label_aliases` 和
-`poem_version_domain_labels`，并提供管理 API、审核状态机和公开 approved 读取；
-离线审计可统计覆盖率、审核积压和治理风险；只读金标准评估可计算 micro/macro
-P/R/F1、critical 漏标、证据错误和维度覆盖缺口。在线结构化过滤仍未实现。首批
-15 条人工样本已完成审核与人工复查：14 条保持 `approved`，序号 3 的《静夜思》
-`theme:羁旅` 因证据只支持思乡、缺少客居漂泊直接证据而归档为 `archived`；审核同时
-修正了 7 条证据行号，其中 1 条修正了证据文本。当前在线标签覆盖 5/1008 首作品，
-覆盖率 `0.004960`；`theme` 保留 3 条在线关联、覆盖 3 首，仍有 7 个 active 标签
-没有在线可见关联，因此标签过滤和重排继续关闭。`domain-label-gold-v1` 当前为
-5 首、14 条标签同源一致性检查，micro/macro P/R/F1 均为 `1.0`、TP/FP/FN 为
-`14/0/0`；allusion 尚无金标准，不能把该结果解释为标签器泛化精度。独立盲标采样已
-在 v1 之外冻结 24 首候选，按唐代诗、宋代作品、其他朝代、长文本或词曲四层各取
-6 首；清单排除 v1 的 5 个 `external_id`，人工标签位全部空白，当前只代表待标注
-候选池，尚未形成 v2 金标准。独立人工盲标工作区把待填写草稿与冻结采样文件分离，
-草稿绑定采样版本、生成时间和文件 SHA-256，并校验精确覆盖、受控标签、证据行号边界
-和完成状态。用户已按冻结正文完成 24 首人工盲标，校验输出为 24 首 `reviewed`、
-0 首 `pending`、41 条标签（imagery 9、emotion 24、theme 8、allusion 0），18 首有
-标签、6 首人工结论为空标签，2 首保留正文与背景知识分歧的 `review_note`；草稿状态
-为 `ready_for_review`，只表示标注者完成填写，不调用模型、不连接 MySQL，独立复核
-通过前不能冻结为 `domain-label-gold-v2`。依赖作者生平与创作背景的标签另建知识增强
-评估层，不回填正文盲标数据集。v2 独立复核工作区已把这 41 条标签和 6 条空标签结论
-拆成独立复核文件，绑定标注草稿与采样清单双哈希，`original_label` 不可变，只有
-`needs_change` 可以提交修正标签，`approve` 和修正标签都要通过证据行号与文本预审；
-当前 47 条决定全部为 `pending`、`ready_to_freeze=false`，复核完成前不冻结 v2、也
-不开启在线标签过滤和重排。
-结构化切块、MySQL 词法检索、Embedding Provider、Qdrant 最小索引
-闭环、Dense/Hybrid 在线检索已经实现；真实库现有 1008 首已发布作品、1009 个作品
-版本和 12415 个 chunks。固定来源的 1000 首分层语料完成 902 个新建和 98 个未变化
-导入，所有 chunks 均已使用 1024 维 Qwen 向量写入 Qdrant。在线问答使用 Hybrid RRF，
-并在基础设施故障时降级到查询扩展词法检索；不能把向量数据塞入现有 `poems.content`。
+领域标签通过 `domain_labels` 和 `domain_label_aliases` 维护规范词和别名。`poem_version_domain_labels` 保存标签与作品版本的关联、证据、来源及审核状态。24 首 v2 金标准已完成独立审核并冻结。后续 8 首试点验证了模型候选导入和人工复核。具体数量、状态和验证边界见第 8 节。
+
+`poems.active_index_run_id` 指向当前生效的索引运行，`poem_chunks.index_run_id` 标记切块所属运行。正文、证据关联与发布指针由 MySQL 保存，Qdrant 保存对应的向量及检索元数据。历史库的语料和索引规模见 [千首语料验收](features/20260923-chinese-gushiwen-1000-corpus.md)。
 
 ## 7. 前端页面地图
 
@@ -257,8 +239,10 @@ P/R/F1、critical 漏标、证据错误和维度覆盖缺口。在线结构化�
 | 领域标签离线审计 | 已实现 | 只读统计当前已发布作品的标签覆盖率、审核积压、来源构成、数量分布和治理风险；人工复查后 `approved=14`、`archived=1`、在线覆盖率 `0.004960`、7 个 active 标签尚无在线可见关联，尚不能进入在线过滤 |
 | 领域标签金标准评估 | 已实现（CLI，默认只读） | 校验内容哈希、标签解析和证据行号后，按 `(external_id, label_id)` 计算 micro P/R/F1、有金标准维度的 macro P/R/F1、critical 漏标率、证据错误率和维度覆盖缺口；首批 5 首、14 条标签结果为 `1.0 / 1.0 / 1.0`、TP/FP/FN `14/0/0`，但样本同源且 allusion 为 `0/4`，只证明链路一致，不证明泛化精度 |
 | 领域标签独立盲标采样 | 已实现（CLI，候选已冻结） | 排除 v1 的 5 首后，从 1008 首已发布作品按四层各 6 首采样，使用固定种子、作者上限和正文哈希校验；冻结清单保持 24 首全空白标签位，不写数据库、不生成标签，也不改变在线检索策略 |
-| 领域标签独立人工盲标工作区 | 已实现（CLI，24 首人工标注完成，待独立复核） | 从冻结采样清单生成 24 首草稿和只含正文/来源的审阅稿；草稿绑定清单版本、生成时间和 SHA-256，并校验精确覆盖、受控标签、证据行号和 `ready_for_review` 完整性。人工填写结果为 24 首 `reviewed`、41 条标签（imagery 9、emotion 24、theme 8、allusion 0）、6 首空标签结论；不调用模型、不连接 MySQL，独立复核前不等同金标准 |
-| 领域标签 v2 独立复核工作区 | 已实现（CLI，47 条决定待人工填写） | 从标注草稿确定性生成 41 条标签复核和 6 条空标签复核，绑定标注与采样清单双哈希；`original_label` 不可变，只有 `needs_change` 可提交修正标签，`approve` 与修正标签都要通过证据行号和文本预审；未决、`uncertain` 和空标签 `reject` 阻塞冻结。当前 47 条决定全部 `pending`、`ready_to_freeze=false`，复核完成前不冻结 v2 |
+| 领域标签独立人工盲标工作区 | 已实现（CLI，24 首已标注） | 草稿绑定冻结采样清单，校验作品覆盖、受控标签、证据行号和 `ready_for_review`。初标提交 41 条标签和 6 首空标签结论。 |
+| 领域标签 v2 独立复核与冻结 | 已完成 | 47 条决定均已提交，最终金标准含 24 首、45 条标签、18 条 critical。采样、标注与复核之间通过版本和哈希绑定。 |
+| 领域标签离线预测 | 已实现（CLI） | 字面匹配规则与结构化模型输出使用同一词表。v2 首轮 23/24 首通过结构校验，同组 micro F1 为规则 0.367、模型 0.585。报告包含版本指纹、逐首差异、证据校验、耗时与用量。 [功能说明](features/20261211-domain-label-offline-prediction.md) |
+| 领域标签 AI 候选小批导入 | 隔离库验收和人工复核完成 | 候选绑定诗词版本 ID 和正文哈希。导入验证版本和证据，新关联进入待审。8 首试点在 SQLite 验证了幂等、版本漂移拦截和待审不可见。16 条候选人工复核后 11 条原样接受、5 条拒绝，决定保存在复核记录中。 [试点说明](features/20261211-domain-label-review-pilot.md) |
 | 诗词 CRUD 与发布状态 | 已实现 | 草稿、发布、撤回、软删除、恢复 |
 | 诗词公开浏览与基础搜索 | 已实现 | 基于 MySQL 的目录查询 |
 | MySQL 迁移与种子 | 已实现 | Alembic head 为 `20260927_0008`；真实 MySQL 已完成 `0006 -> 0007` 往返和 `0007 -> 0008` 升级，`alembic check` 无待生成操作 |

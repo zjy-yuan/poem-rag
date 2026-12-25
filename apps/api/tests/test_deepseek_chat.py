@@ -10,7 +10,8 @@ from app.ai.providers.deepseek import DeepSeekChatProvider
 from app.core.errors import ErrorCode
 
 
-async def test_deepseek_generate_uses_json_response_format() -> None:
+@pytest.mark.parametrize("thinking", [None, False])
+async def test_deepseek_generate_uses_json_response_format(thinking: bool | None) -> None:
     requests: list[dict[str, Any]] = []
 
     async def handler(request: httpx.Request) -> httpx.Response:
@@ -37,6 +38,7 @@ async def test_deepseek_generate_uses_json_response_format() -> None:
             base_url="https://chat.example.test/v1",
             model="deepseek-chat",
             client=client,
+            thinking=thinking,
         )
         content = await provider.generate(
             [ChatMessage(role="user", content="判断证据是否足够")],
@@ -53,6 +55,10 @@ async def test_deepseek_generate_uses_json_response_format() -> None:
     assert payload["max_tokens"] == 64
     assert payload["temperature"] == 0.0
     assert payload["response_format"] == {"type": "json_object"}
+    if thinking is None:
+        assert "thinking" not in payload
+    else:
+        assert payload["thinking"] == {"type": "disabled"}
 
 
 async def test_deepseek_generate_rejects_empty_content() -> None:

@@ -76,7 +76,15 @@ class DomainLabelImportLabel(BaseModel):
 
 class DomainLabelImportRecord(BaseModel):
     external_id: str = Field(min_length=1, max_length=255)
+    expected_version_id: int | None = Field(default=None, gt=0, strict=True)
+    expected_content_hash: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     labels: list[DomainLabelImportLabel] = Field(min_length=1, max_length=50)
+
+    @model_validator(mode="after")
+    def validate_version_binding(self) -> DomainLabelImportRecord:
+        if (self.expected_version_id is None) != (self.expected_content_hash is None):
+            raise ValueError("expected_version_id 与 expected_content_hash 必须同时提供")
+        return self
 
     @field_validator("external_id")
     @classmethod

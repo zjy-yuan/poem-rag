@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -70,6 +71,8 @@ class DomainLabelSamplingPreparer:
         count: int,
         seed: str,
         excluded_external_ids: set[str],
+        excluded_content_hashes: Collection[str] = (),
+        manifest_version: str = MANIFEST_VERSION,
     ) -> DomainLabelSamplingManifest:
         if count < len(STRATUM_ORDER):
             raise ValueError(f"count 至少为 {len(STRATUM_ORDER)}")
@@ -77,11 +80,12 @@ class DomainLabelSamplingPreparer:
         candidates = await self._load_candidates(
             source_key=source_key,
             excluded_external_ids=excluded_external_ids,
+            excluded_content_hashes=excluded_content_hashes,
         )
         selected = self._select(candidates, count=count, seed=seed)
         records = [self._to_record(candidate) for candidate in selected]
         return DomainLabelSamplingManifest(
-            version=MANIFEST_VERSION,
+            version=manifest_version,
             name=MANIFEST_NAME,
             description=MANIFEST_DESCRIPTION,
             selection_strategy=MANIFEST_SELECTION_STRATEGY,
@@ -99,6 +103,7 @@ class DomainLabelSamplingPreparer:
         *,
         source_key: str,
         excluded_external_ids: set[str],
+        excluded_content_hashes: Collection[str],
     ) -> list[_Candidate]:
         rows = await self.session.execute(
             select(
@@ -139,6 +144,8 @@ class DomainLabelSamplingPreparer:
                     f"external_id={external_id}"
                 )
             actual_content_hash = sha256_text(content)
+            if actual_content_hash in excluded_content_hashes:
+                continue
             if source.content_hash != actual_content_hash:
                 raise ValueError(
                     "来源内容哈希与当前版本正文不一致，必须先复核版本: "

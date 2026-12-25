@@ -1,0 +1,2262 @@
+{
+  "report_version": "domain-label-offline-prediction-v1",
+  "generated_at": "2026-12-11T04:15:38.438689+00:00",
+  "vocabulary_sha256": "8620ac92b743af10690ad1a992cf759c542d89e3fa6b2df1635868231ce6a876",
+  "manifest_version": "domain-label-gold-v2-sampling",
+  "manifest_sha256": "6888e0c79748dff90a14005592845f9ae501992cef7d93b38d8e8ef84838fe15",
+  "gold_version": "domain-label-gold-v2",
+  "gold_sha256": "9c15f59fcb6623f538c8b73bb059fbd3f30d9ea1ca84f39a5fd497874d12901f",
+  "rules": {
+    "attempted_records": 24,
+    "status_counts": {
+      "ok": 16,
+      "empty": 8,
+      "provider_error": 0,
+      "invalid_output": 0
+    },
+    "predicted_labels": 20,
+    "evidence_error_count": 0,
+    "evidence_error_rate": 0.0,
+    "records": [
+      {
+        "external_id": "5b9a1458367d5cab1866870c",
+        "content_hash": "cf8d4ee4e7a298cd12660059bf59bd344afb64c0a42eb2a0d3d2022ec10b8ef5",
+        "version_id": 298,
+        "status": "ok",
+        "latency_ms": 0.1,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 4,
+            "line_end": 4,
+            "evidence_text": "离别家乡岁月多，近来人事半消磨。"
+          },
+          {
+            "dimension": "emotion",
+            "name": "离别",
+            "line_start": 4,
+            "line_end": 4,
+            "evidence_text": "离别家乡岁月多，近来人事半消磨。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1430367d5cab18668603",
+        "content_hash": "d9c37d8fe390a3e1be5c48762b17efb80902b3aa0e5defa14836d69c66bc9351",
+        "version_id": 75,
+        "status": "ok",
+        "latency_ms": 0.054,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "江南忆，最忆是杭州。山寺月中寻桂子，郡亭枕上看潮头。何日更重游！"
+          },
+          {
+            "dimension": "imagery",
+            "name": "流水",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "江南好，风景旧曾谙。日出江花红胜火，春来江水绿如蓝。能不忆江南？"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a04a1367d5cae5c9bff58",
+        "content_hash": "19d3dc75e2fea2637e6f753173dbf2d960584a376a6691cb8ddd8a6009feff30",
+        "version_id": 42,
+        "status": "ok",
+        "latency_ms": 0.045,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "明月松间照，清泉石上流。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a17d8367d5c0f40d22a57",
+        "content_hash": "db81e0aa809df652c6255315abc5fc9963d29a78c49b94b0f4d88eb605be98d2",
+        "version_id": 568,
+        "status": "empty",
+        "latency_ms": 0.061,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a120a367d5c5b84062a89",
+        "content_hash": "b773673b4b9440fc6b22e500fb944613b84ebe48e82c3f32f1944052f83350dc",
+        "version_id": 152,
+        "status": "empty",
+        "latency_ms": 0.027,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a0651367d5c98b4e02a21",
+        "content_hash": "197f52905a9be419a3189dded1ca4f3deffb84dcbbe43fea510c7cdf1fa5beeb",
+        "version_id": 128,
+        "status": "ok",
+        "latency_ms": 0.029,
+        "labels": [
+          {
+            "dimension": "theme",
+            "name": "登临",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "遥知兄弟登高处，遍插茱萸少一人。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a0255367d5caccce1aa1c",
+        "content_hash": "faab76e2f4ae03d99b9a504ddee49fe09f73a6d09d77a7e391c9d9650b3c93e3",
+        "version_id": 17,
+        "status": "empty",
+        "latency_ms": 0.026,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a147f367d5cab1866880f",
+        "content_hash": "e72db2641eefa60c2ec05d31e4d92ab47c823ee5105bccaff782c8479773d76a",
+        "version_id": 412,
+        "status": "ok",
+        "latency_ms": 0.044,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "鸿雁",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "我居北海君南海，寄雁传书谢不能。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a145e367d5cab1866873b",
+        "content_hash": "9a1be008acaf2894dfb3913e186ccba4769baf1307de60cf9580d98494997339",
+        "version_id": 323,
+        "status": "ok",
+        "latency_ms": 0.032,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "五月五日午，赠我一枝艾。 故人不可见，新知万里外。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a0f31367d5c3b48e948fa",
+        "content_hash": "3576e352854fd4b2547d18dbf98d02b11fca73cde9ca3501bdce2aa97f7b9092",
+        "version_id": 129,
+        "status": "ok",
+        "latency_ms": 0.03,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "毕竟西湖六月中，风光不与四时同。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a186a367d5c0f40d22e25",
+        "content_hash": "dec7b0f0f11d95531f0aafa5defbff812a06bfd4dd3b73253fe59e5e5c7ce8a4",
+        "version_id": 753,
+        "status": "empty",
+        "latency_ms": 0.05,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a191c367d5c0f40d232d5",
+        "content_hash": "fda5b0daa50a344080329e21eec672bf7fdd3aff4b8892b9f6be412efe7415f3",
+        "version_id": 909,
+        "status": "ok",
+        "latency_ms": 0.067,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "山林眉目，水月身心。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1461367d5cab1866874d",
+        "content_hash": "2f937b926e0d3c151d4c03cf18024c7ef2f0508732e136323be9bb880eabb1bd",
+        "version_id": 101,
+        "status": "ok",
+        "latency_ms": 0.041,
+        "labels": [
+          {
+            "dimension": "theme",
+            "name": "羁旅",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "三年羁旅客，今日又南冠。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1868367d5c0f40d22e15",
+        "content_hash": "5d5cf3e281b1703bb6ba93aa23f090bcc52134db2270dcc6f96dcf643764ef45",
+        "version_id": 749,
+        "status": "ok",
+        "latency_ms": 0.036,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "声华浑似梦，水月欲窥禅。鼎鼎百年内，千金诚可怜。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a18d2367d5c0f40d230df",
+        "content_hash": "39838b0063b3be0df4575f8b4e54d33d8f2c9ca976d1b7910442c4ba420488c4",
+        "version_id": 857,
+        "status": "ok",
+        "latency_ms": 0.058,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "荷香飘水上，明湖胜地，辄为神往。绿柳垂杨，花绰约波心荡。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a19fb367d5c0f40d238ae",
+        "content_hash": "e9d4ee712f5231e35e076ff0bac145f0a6383f34562bcc7d2dae8087025e9cbb",
+        "version_id": 970,
+        "status": "empty",
+        "latency_ms": 0.163,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1866367d5c0f40d22e0c",
+        "content_hash": "333f030d56a241afae656f455921e95aadf6fd45009253a5d02763e98b946e09",
+        "version_id": 747,
+        "status": "empty",
+        "latency_ms": 0.042,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a17ee367d5c0f40d22aeb",
+        "content_hash": "afc0d2475aab2de5f88c87d2262cd0957e344a5c827644440308f236b5fe0396",
+        "version_id": 610,
+        "status": "ok",
+        "latency_ms": 0.076,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "春还草阁梅先动，月满虚庭雪未消。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1817367d5c0f40d22bf6",
+        "content_hash": "a670a023803998677b4141f5c7bd38df8f56fe93e5c64538c9d10ac7604c4ba3",
+        "version_id": 669,
+        "status": "empty",
+        "latency_ms": 0.038,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1430367d5cab18668600",
+        "content_hash": "d150cceb32c774adba0cd7d04c0bafbe6549f153abfad1937d86e94a0db6d584",
+        "version_id": 168,
+        "status": "ok",
+        "latency_ms": 0.038,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "花褪残红青杏小。燕子飞时，绿水人家绕。枝上柳绵吹又少。天涯何处无芳草！"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a144e367d5cab186686cc",
+        "content_hash": "28145bd461337514ca19c5d045ec886250a29879c308675b97d0dbe9b6c1951a",
+        "version_id": 272,
+        "status": "ok",
+        "latency_ms": 0.034,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "春未老，风细柳斜斜。试上超然台上看，半壕春水一城花。烟雨暗千家。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1802367d5c0f40d22b71",
+        "content_hash": "17d8c2f2c8fca8586082a309e059c6dc51e536930f8bf14a76ccf65cdad696c8",
+        "version_id": 643,
+        "status": "ok",
+        "latency_ms": 0.042,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "自春来、惨绿愁红，芳心是事可可。日上花梢，莺穿柳带，犹压香衾卧。暖酥消、腻云亸，终日厌厌倦梳裹。无那。恨薄情一去，音书无个。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1476367d5cab186687d5",
+        "content_hash": "595e57da92d1eb32c4133e07be42a0876e7eb805e465bc326d043b35323ef2f0",
+        "version_id": 385,
+        "status": "ok",
+        "latency_ms": 0.038,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "落花",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "满目山河空念远，落花风雨更伤春，不如怜取眼前人。"
+          },
+          {
+            "dimension": "emotion",
+            "name": "离别",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "一向年光有限身，等闲离别易销魂，酒筵歌席莫辞频。"
+          },
+          {
+            "dimension": "emotion",
+            "name": "伤春",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "满目山河空念远，落花风雨更伤春，不如怜取眼前人。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1877367d5c0f40d22e79",
+        "content_hash": "0159519ca2873007bd9ba46e7b6fa29465063ed41e0a895e7baa244c2bc3b583",
+        "version_id": 769,
+        "status": "empty",
+        "latency_ms": 0.083,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      }
+    ],
+    "version": "seed-label-literal-v1",
+    "score": {
+      "scored_records": 24,
+      "metrics": {
+        "micro": {
+          "true_positive": 12,
+          "false_positive": 8,
+          "false_negative": 33,
+          "gold_count": 45,
+          "predicted_count": 20,
+          "precision": 0.6,
+          "recall": 0.266667,
+          "f1": 0.369231
+        },
+        "macro": {
+          "true_positive": 12,
+          "false_positive": 8,
+          "false_negative": 33,
+          "gold_count": 45,
+          "predicted_count": 20,
+          "precision": 0.5,
+          "recall": 0.387346,
+          "f1": 0.355556
+        },
+        "macro_dimension_count": 3,
+        "dimensions": {
+          "imagery": {
+            "true_positive": 10,
+            "false_positive": 5,
+            "false_negative": 0,
+            "gold_count": 10,
+            "predicted_count": 15,
+            "precision": 0.666667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "dimension": "imagery"
+          },
+          "emotion": {
+            "true_positive": 1,
+            "false_positive": 2,
+            "false_negative": 26,
+            "gold_count": 27,
+            "predicted_count": 3,
+            "precision": 0.333333,
+            "recall": 0.037037,
+            "f1": 0.066667,
+            "dimension": "emotion"
+          },
+          "theme": {
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 7,
+            "gold_count": 8,
+            "predicted_count": 2,
+            "precision": 0.5,
+            "recall": 0.125,
+            "f1": 0.2,
+            "dimension": "theme"
+          },
+          "allusion": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "gold_count": 0,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "dimension": "allusion"
+          }
+        }
+      },
+      "critical_gold_count": 18,
+      "critical_missing_count": 7,
+      "critical_missing_rate": 0.388889,
+      "differences": [
+        {
+          "external_id": "5b9a1458367d5cab1866870c",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "离别"
+            ],
+            [
+              "imagery",
+              "月"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1430367d5cab18668603",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "imagery",
+              "流水"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a04a1367d5cae5c9bff58",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ],
+            [
+              "theme",
+              "山水田园"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "山水田园"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a17d8367d5c0f40d22a57",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "旷达"
+            ],
+            [
+              "theme",
+              "登临"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "登临"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a120a367d5c5b84062a89",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a0651367d5c98b4e02a21",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "思乡"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "theme",
+              "登临"
+            ]
+          ],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "羁旅"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a0255367d5caccce1aa1c",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a147f367d5cab1866880f",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "离别"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "imagery",
+              "鸿雁"
+            ]
+          ],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "羁旅"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a145e367d5cab1866873b",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "imagery",
+              "月"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a0f31367d5c3b48e948fa",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "imagery",
+              "月"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a186a367d5c0f40d22e25",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a191c367d5c0f40d232d5",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1461367d5cab1866874d",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ],
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1868367d5c0f40d22e15",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18d2367d5c0f40d230df",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a19fb367d5c0f40d238ae",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1866367d5c0f40d22e0c",
+          "missing_labels": [
+            [
+              "theme",
+              "山水田园"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "山水田园"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a17ee367d5c0f40d22aeb",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "思乡"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "羁旅"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a1817367d5c0f40d22bf6",
+          "missing_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1430367d5cab18668600",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ],
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a144e367d5cab186686cc",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ],
+            [
+              "emotion",
+              "旷达"
+            ],
+            [
+              "theme",
+              "登临"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "登临"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a1802367d5c0f40d22b71",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ],
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1476367d5cab186687d5",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1877367d5c0f40d22e79",
+          "missing_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        }
+      ]
+    }
+  },
+  "rules_on_model_scope": {
+    "scored_records": 23,
+    "metrics": {
+      "micro": {
+        "true_positive": 11,
+        "false_positive": 8,
+        "false_negative": 30,
+        "gold_count": 41,
+        "predicted_count": 19,
+        "precision": 0.578947,
+        "recall": 0.268293,
+        "f1": 0.366667
+      },
+      "macro": {
+        "true_positive": 11,
+        "false_positive": 8,
+        "false_negative": 30,
+        "gold_count": 41,
+        "predicted_count": 19,
+        "precision": 0.492063,
+        "recall": 0.394286,
+        "f1": 0.358753
+      },
+      "macro_dimension_count": 3,
+      "dimensions": {
+        "imagery": {
+          "true_positive": 9,
+          "false_positive": 5,
+          "false_negative": 0,
+          "gold_count": 9,
+          "predicted_count": 14,
+          "precision": 0.642857,
+          "recall": 1.0,
+          "f1": 0.782609,
+          "dimension": "imagery"
+        },
+        "emotion": {
+          "true_positive": 1,
+          "false_positive": 2,
+          "false_negative": 24,
+          "gold_count": 25,
+          "predicted_count": 3,
+          "precision": 0.333333,
+          "recall": 0.04,
+          "f1": 0.071429,
+          "dimension": "emotion"
+        },
+        "theme": {
+          "true_positive": 1,
+          "false_positive": 1,
+          "false_negative": 6,
+          "gold_count": 7,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.142857,
+          "f1": 0.222222,
+          "dimension": "theme"
+        },
+        "allusion": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "dimension": "allusion"
+        }
+      }
+    },
+    "critical_gold_count": 16,
+    "critical_missing_count": 6,
+    "critical_missing_rate": 0.375,
+    "differences": [
+      {
+        "external_id": "5b9a1458367d5cab1866870c",
+        "missing_labels": [
+          [
+            "emotion",
+            "孤独"
+          ],
+          [
+            "emotion",
+            "思乡"
+          ]
+        ],
+        "extra_labels": [
+          [
+            "emotion",
+            "离别"
+          ],
+          [
+            "imagery",
+            "月"
+          ]
+        ],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1430367d5cab18668603",
+        "missing_labels": [],
+        "extra_labels": [
+          [
+            "imagery",
+            "流水"
+          ]
+        ],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a04a1367d5cae5c9bff58",
+        "missing_labels": [
+          [
+            "emotion",
+            "旷达"
+          ],
+          [
+            "theme",
+            "山水田园"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": [
+          [
+            "theme",
+            "山水田园"
+          ]
+        ]
+      },
+      {
+        "external_id": "5b9a17d8367d5c0f40d22a57",
+        "missing_labels": [
+          [
+            "emotion",
+            "孤独"
+          ],
+          [
+            "emotion",
+            "旷达"
+          ],
+          [
+            "theme",
+            "登临"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": [
+          [
+            "theme",
+            "登临"
+          ]
+        ]
+      },
+      {
+        "external_id": "5b9a120a367d5c5b84062a89",
+        "missing_labels": [],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a0651367d5c98b4e02a21",
+        "missing_labels": [
+          [
+            "emotion",
+            "孤独"
+          ],
+          [
+            "emotion",
+            "思乡"
+          ],
+          [
+            "theme",
+            "羁旅"
+          ]
+        ],
+        "extra_labels": [
+          [
+            "theme",
+            "登临"
+          ]
+        ],
+        "missing_critical_labels": [
+          [
+            "theme",
+            "羁旅"
+          ]
+        ]
+      },
+      {
+        "external_id": "5b9a0255367d5caccce1aa1c",
+        "missing_labels": [],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a147f367d5cab1866880f",
+        "missing_labels": [
+          [
+            "emotion",
+            "孤独"
+          ],
+          [
+            "emotion",
+            "离别"
+          ],
+          [
+            "theme",
+            "羁旅"
+          ]
+        ],
+        "extra_labels": [
+          [
+            "imagery",
+            "鸿雁"
+          ]
+        ],
+        "missing_critical_labels": [
+          [
+            "theme",
+            "羁旅"
+          ]
+        ]
+      },
+      {
+        "external_id": "5b9a145e367d5cab1866873b",
+        "missing_labels": [
+          [
+            "emotion",
+            "孤独"
+          ]
+        ],
+        "extra_labels": [
+          [
+            "imagery",
+            "月"
+          ]
+        ],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a0f31367d5c3b48e948fa",
+        "missing_labels": [],
+        "extra_labels": [
+          [
+            "imagery",
+            "月"
+          ]
+        ],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a186a367d5c0f40d22e25",
+        "missing_labels": [
+          [
+            "emotion",
+            "旷达"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a191c367d5c0f40d232d5",
+        "missing_labels": [],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1461367d5cab1866874d",
+        "missing_labels": [
+          [
+            "emotion",
+            "思乡"
+          ],
+          [
+            "emotion",
+            "离别"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1868367d5c0f40d22e15",
+        "missing_labels": [
+          [
+            "emotion",
+            "孤独"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a18d2367d5c0f40d230df",
+        "missing_labels": [],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a19fb367d5c0f40d238ae",
+        "missing_labels": [],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1866367d5c0f40d22e0c",
+        "missing_labels": [
+          [
+            "theme",
+            "山水田园"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": [
+          [
+            "theme",
+            "山水田园"
+          ]
+        ]
+      },
+      {
+        "external_id": "5b9a1817367d5c0f40d22bf6",
+        "missing_labels": [
+          [
+            "emotion",
+            "离别"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1430367d5cab18668600",
+        "missing_labels": [
+          [
+            "emotion",
+            "伤春"
+          ],
+          [
+            "emotion",
+            "旷达"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a144e367d5cab186686cc",
+        "missing_labels": [
+          [
+            "emotion",
+            "思乡"
+          ],
+          [
+            "emotion",
+            "旷达"
+          ],
+          [
+            "theme",
+            "登临"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": [
+          [
+            "theme",
+            "登临"
+          ]
+        ]
+      },
+      {
+        "external_id": "5b9a1802367d5c0f40d22b71",
+        "missing_labels": [
+          [
+            "emotion",
+            "伤春"
+          ],
+          [
+            "emotion",
+            "孤独"
+          ],
+          [
+            "emotion",
+            "离别"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1476367d5cab186687d5",
+        "missing_labels": [
+          [
+            "emotion",
+            "旷达"
+          ]
+        ],
+        "extra_labels": [
+          [
+            "emotion",
+            "离别"
+          ]
+        ],
+        "missing_critical_labels": []
+      },
+      {
+        "external_id": "5b9a1877367d5c0f40d22e79",
+        "missing_labels": [
+          [
+            "emotion",
+            "离别"
+          ]
+        ],
+        "extra_labels": [],
+        "missing_critical_labels": []
+      }
+    ]
+  },
+  "model": {
+    "attempted_records": 24,
+    "status_counts": {
+      "ok": 19,
+      "empty": 4,
+      "provider_error": 0,
+      "invalid_output": 1
+    },
+    "predicted_labels": 41,
+    "evidence_error_count": 0,
+    "evidence_error_rate": 0.0,
+    "records": [
+      {
+        "external_id": "5b9a1458367d5cab1866870c",
+        "content_hash": "cf8d4ee4e7a298cd12660059bf59bd344afb64c0a42eb2a0d3d2022ec10b8ef5",
+        "version_id": 298,
+        "status": "ok",
+        "latency_ms": 778.819,
+        "labels": [
+          {
+            "dimension": "emotion",
+            "name": "思乡",
+            "line_start": 1,
+            "line_end": 2,
+            "evidence_text": "少小离家老大回，乡音无改鬓毛衰。"
+          },
+          {
+            "dimension": "emotion",
+            "name": "离别",
+            "line_start": 4,
+            "line_end": 4,
+            "evidence_text": "离别家乡岁月多"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1430367d5cab18668603",
+        "content_hash": "d9c37d8fe390a3e1be5c48762b17efb80902b3aa0e5defa14836d69c66bc9351",
+        "version_id": 75,
+        "status": "ok",
+        "latency_ms": 654.494,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "流水",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "春来江水绿如蓝"
+          },
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "山寺月中寻桂子"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a04a1367d5cae5c9bff58",
+        "content_hash": "19d3dc75e2fea2637e6f753173dbf2d960584a376a6691cb8ddd8a6009feff30",
+        "version_id": 42,
+        "status": "ok",
+        "latency_ms": 555.456,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "明月松间照"
+          },
+          {
+            "dimension": "theme",
+            "name": "山水田园",
+            "line_start": 1,
+            "line_end": 4,
+            "evidence_text": "空山新雨后，天气晚来秋。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a17d8367d5c0f40d22a57",
+        "content_hash": "db81e0aa809df652c6255315abc5fc9963d29a78c49b94b0f4d88eb605be98d2",
+        "version_id": 568,
+        "status": "ok",
+        "latency_ms": 1016.378,
+        "labels": [
+          {
+            "dimension": "theme",
+            "name": "登临",
+            "line_start": 4,
+            "line_end": 4,
+            "evidence_text": "北登汉家陵，南望长安道"
+          },
+          {
+            "dimension": "emotion",
+            "name": "旷达",
+            "line_start": 8,
+            "line_end": 8,
+            "evidence_text": "人生须达命，有酒且长歌"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a120a367d5c5b84062a89",
+        "content_hash": "b773673b4b9440fc6b22e500fb944613b84ebe48e82c3f32f1944052f83350dc",
+        "version_id": 152,
+        "status": "empty",
+        "latency_ms": 385.24,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a0651367d5c98b4e02a21",
+        "content_hash": "197f52905a9be419a3189dded1ca4f3deffb84dcbbe43fea510c7cdf1fa5beeb",
+        "version_id": 128,
+        "status": "ok",
+        "latency_ms": 455.272,
+        "labels": [
+          {
+            "dimension": "emotion",
+            "name": "思乡",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "独在异乡为异客，每逢佳节倍思亲"
+          },
+          {
+            "dimension": "theme",
+            "name": "登临",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "遥知兄弟登高处"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a0255367d5caccce1aa1c",
+        "content_hash": "faab76e2f4ae03d99b9a504ddee49fe09f73a6d09d77a7e391c9d9650b3c93e3",
+        "version_id": 17,
+        "status": "empty",
+        "latency_ms": 440.502,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a147f367d5cab1866880f",
+        "content_hash": "e72db2641eefa60c2ec05d31e4d92ab47c823ee5105bccaff782c8479773d76a",
+        "version_id": 412,
+        "status": "ok",
+        "latency_ms": 704.2,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "鸿雁",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "寄雁传书谢不能"
+          },
+          {
+            "dimension": "emotion",
+            "name": "思乡",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "我居北海君南海"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a145e367d5cab1866873b",
+        "content_hash": "9a1be008acaf2894dfb3913e186ccba4769baf1307de60cf9580d98494997339",
+        "version_id": 323,
+        "status": "ok",
+        "latency_ms": 724.99,
+        "labels": [
+          {
+            "dimension": "allusion",
+            "name": "庄周梦蝶",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "五月五日午"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a0f31367d5c3b48e948fa",
+        "content_hash": "3576e352854fd4b2547d18dbf98d02b11fca73cde9ca3501bdce2aa97f7b9092",
+        "version_id": 129,
+        "status": "empty",
+        "latency_ms": 359.989,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a186a367d5c0f40d22e25",
+        "content_hash": "dec7b0f0f11d95531f0aafa5defbff812a06bfd4dd3b73253fe59e5e5c7ce8a4",
+        "version_id": 753,
+        "status": "ok",
+        "latency_ms": 623.966,
+        "labels": [
+          {
+            "dimension": "theme",
+            "name": "山水田园",
+            "line_start": 1,
+            "line_end": 2,
+            "evidence_text": "浴罢来水浒，适有渔舟横。浩然纵棹去，漫漫菰蒲声。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a191c367d5c0f40d232d5",
+        "content_hash": "fda5b0daa50a344080329e21eec672bf7fdd3aff4b8892b9f6be412efe7415f3",
+        "version_id": 909,
+        "status": "ok",
+        "latency_ms": 759.676,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "水月身心"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1461367d5cab1866874d",
+        "content_hash": "2f937b926e0d3c151d4c03cf18024c7ef2f0508732e136323be9bb880eabb1bd",
+        "version_id": 101,
+        "status": "ok",
+        "latency_ms": 854.634,
+        "labels": [
+          {
+            "dimension": "theme",
+            "name": "羁旅",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "三年羁旅客"
+          },
+          {
+            "dimension": "emotion",
+            "name": "思乡",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "欲别故乡难"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1868367d5c0f40d22e15",
+        "content_hash": "5d5cf3e281b1703bb6ba93aa23f090bcc52134db2270dcc6f96dcf643764ef45",
+        "version_id": 749,
+        "status": "ok",
+        "latency_ms": 814.528,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "月",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "水月欲窥禅"
+          },
+          {
+            "dimension": "allusion",
+            "name": "庄周梦蝶",
+            "line_start": 3,
+            "line_end": 3,
+            "evidence_text": "声华浑似梦"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a18d2367d5c0f40d230df",
+        "content_hash": "39838b0063b3be0df4575f8b4e54d33d8f2c9ca976d1b7910442c4ba420488c4",
+        "version_id": 857,
+        "status": "ok",
+        "latency_ms": 612.213,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "绿柳垂杨"
+          },
+          {
+            "dimension": "imagery",
+            "name": "落花",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "花绰约波心荡"
+          },
+          {
+            "dimension": "theme",
+            "name": "山水田园",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "荷香飘水上，明湖胜地"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a19fb367d5c0f40d238ae",
+        "content_hash": "e9d4ee712f5231e35e076ff0bac145f0a6383f34562bcc7d2dae8087025e9cbb",
+        "version_id": 970,
+        "status": "empty",
+        "latency_ms": 569.273,
+        "labels": [],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1866367d5c0f40d22e0c",
+        "content_hash": "333f030d56a241afae656f455921e95aadf6fd45009253a5d02763e98b946e09",
+        "version_id": 747,
+        "status": "ok",
+        "latency_ms": 627.387,
+        "labels": [
+          {
+            "dimension": "theme",
+            "name": "山水田园",
+            "line_start": 1,
+            "line_end": 4,
+            "evidence_text": "野馆空山里，林泉象外幽。"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a17ee367d5c0f40d22aeb",
+        "content_hash": "afc0d2475aab2de5f88c87d2262cd0957e344a5c827644440308f236b5fe0396",
+        "version_id": 610,
+        "status": "invalid_output",
+        "latency_ms": 797.041,
+        "labels": [],
+        "evidence_issues": [],
+        "error": "duplicate_label"
+      },
+      {
+        "external_id": "5b9a1817367d5c0f40d22bf6",
+        "content_hash": "a670a023803998677b4141f5c7bd38df8f56fe93e5c64538c9d10ac7604c4ba3",
+        "version_id": 669,
+        "status": "ok",
+        "latency_ms": 1378.416,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "落花",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "衰兰送客咸阳道"
+          },
+          {
+            "dimension": "emotion",
+            "name": "旷达",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "不知我辈可是蓬蒿人"
+          },
+          {
+            "dimension": "emotion",
+            "name": "孤独",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "争奈愁来一日却为长"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1430367d5cab18668600",
+        "content_hash": "d150cceb32c774adba0cd7d04c0bafbe6549f153abfad1937d86e94a0db6d584",
+        "version_id": 168,
+        "status": "ok",
+        "latency_ms": 1649.912,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "落花",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "花褪残红青杏小"
+          },
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "枝上柳绵吹又少"
+          },
+          {
+            "dimension": "emotion",
+            "name": "伤春",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "花褪残红青杏小"
+          },
+          {
+            "dimension": "emotion",
+            "name": "孤独",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "多情却被无情恼"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a144e367d5cab186686cc",
+        "content_hash": "28145bd461337514ca19c5d045ec886250a29879c308675b97d0dbe9b6c1951a",
+        "version_id": 272,
+        "status": "ok",
+        "latency_ms": 1330.55,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "风细柳斜斜"
+          },
+          {
+            "dimension": "imagery",
+            "name": "落花",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "一城花"
+          },
+          {
+            "dimension": "theme",
+            "name": "登临",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "试上超然台上看"
+          },
+          {
+            "dimension": "emotion",
+            "name": "思乡",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "休对故人思故国"
+          },
+          {
+            "dimension": "emotion",
+            "name": "旷达",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "诗酒趁年华"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1802367d5c0f40d22b71",
+        "content_hash": "17d8c2f2c8fca8586082a309e059c6dc51e536930f8bf14a76ccf65cdad696c8",
+        "version_id": 643,
+        "status": "ok",
+        "latency_ms": 746.68,
+        "labels": [
+          {
+            "dimension": "imagery",
+            "name": "杨柳",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "莺穿柳带"
+          },
+          {
+            "dimension": "emotion",
+            "name": "孤独",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "终日厌厌倦梳裹"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1476367d5cab186687d5",
+        "content_hash": "595e57da92d1eb32c4133e07be42a0876e7eb805e465bc326d043b35323ef2f0",
+        "version_id": 385,
+        "status": "ok",
+        "latency_ms": 693.342,
+        "labels": [
+          {
+            "dimension": "emotion",
+            "name": "离别",
+            "line_start": 1,
+            "line_end": 1,
+            "evidence_text": "等闲离别易销魂"
+          },
+          {
+            "dimension": "imagery",
+            "name": "落花",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "落花风雨更伤春"
+          },
+          {
+            "dimension": "emotion",
+            "name": "伤春",
+            "line_start": 2,
+            "line_end": 2,
+            "evidence_text": "落花风雨更伤春"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      },
+      {
+        "external_id": "5b9a1877367d5c0f40d22e79",
+        "content_hash": "0159519ca2873007bd9ba46e7b6fa29465063ed41e0a895e7baa244c2bc3b583",
+        "version_id": 769,
+        "status": "ok",
+        "latency_ms": 1129.397,
+        "labels": [
+          {
+            "dimension": "emotion",
+            "name": "离别",
+            "line_start": 11,
+            "line_end": 11,
+            "evidence_text": "客复搅离思"
+          }
+        ],
+        "evidence_issues": [],
+        "error": null
+      }
+    ],
+    "config": {
+      "requested_model": "deepseek-flash",
+      "reported_models": [
+        "deepseek-flash"
+      ],
+      "prompt_version": "domain-label-body-evidence-v1",
+      "prompt_sha256": "1b0197166b1cff19b1f37d483c7efafb19567cdd6b12786d8ea4e87098828524",
+      "response_format": "json_object",
+      "temperature": 0.0,
+      "thinking": false,
+      "max_output_tokens": 1200,
+      "timeout_seconds": 60.0,
+      "wall_time_ms": 18812.507,
+      "usage": {
+        "prompt_tokens": {
+          "tokens": 26072,
+          "reported_requests": 24
+        },
+        "completion_tokens": {
+          "tokens": 1625,
+          "reported_requests": 24
+        },
+        "prompt_cache_hit_tokens": {
+          "tokens": 18432,
+          "reported_requests": 24
+        },
+        "prompt_cache_miss_tokens": {
+          "tokens": 7640,
+          "reported_requests": 24
+        }
+      }
+    },
+    "score": {
+      "scored_records": 23,
+      "metrics": {
+        "micro": {
+          "true_positive": 24,
+          "false_positive": 17,
+          "false_negative": 17,
+          "gold_count": 41,
+          "predicted_count": 41,
+          "precision": 0.585366,
+          "recall": 0.585366,
+          "f1": 0.585366
+        },
+        "macro": {
+          "true_positive": 24,
+          "false_positive": 17,
+          "false_negative": 17,
+          "gold_count": 41,
+          "predicted_count": 41,
+          "precision": 0.616667,
+          "recall": 0.704762,
+          "f1": 0.634824
+        },
+        "macro_dimension_count": 3,
+        "dimensions": {
+          "imagery": {
+            "true_positive": 9,
+            "false_positive": 6,
+            "false_negative": 0,
+            "gold_count": 9,
+            "predicted_count": 15,
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.75,
+            "dimension": "imagery"
+          },
+          "emotion": {
+            "true_positive": 10,
+            "false_positive": 6,
+            "false_negative": 15,
+            "gold_count": 25,
+            "predicted_count": 16,
+            "precision": 0.625,
+            "recall": 0.4,
+            "f1": 0.487805,
+            "dimension": "emotion"
+          },
+          "theme": {
+            "true_positive": 5,
+            "false_positive": 3,
+            "false_negative": 2,
+            "gold_count": 7,
+            "predicted_count": 8,
+            "precision": 0.625,
+            "recall": 0.714286,
+            "f1": 0.666667,
+            "dimension": "theme"
+          },
+          "allusion": {
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 0,
+            "gold_count": 0,
+            "predicted_count": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "dimension": "allusion"
+          }
+        }
+      },
+      "critical_gold_count": 16,
+      "critical_missing_count": 2,
+      "critical_missing_rate": 0.125,
+      "differences": [
+        {
+          "external_id": "5b9a1458367d5cab1866870c",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1430367d5cab18668603",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "imagery",
+              "流水"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a04a1367d5cae5c9bff58",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a17d8367d5c0f40d22a57",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a120a367d5c5b84062a89",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a0651367d5c98b4e02a21",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "theme",
+              "登临"
+            ]
+          ],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "羁旅"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a0255367d5caccce1aa1c",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a147f367d5cab1866880f",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "离别"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "思乡"
+            ],
+            [
+              "imagery",
+              "鸿雁"
+            ]
+          ],
+          "missing_critical_labels": [
+            [
+              "theme",
+              "羁旅"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a145e367d5cab1866873b",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "allusion",
+              "庄周梦蝶"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a0f31367d5c3b48e948fa",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a186a367d5c0f40d22e25",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "theme",
+              "山水田园"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a191c367d5c0f40d232d5",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1461367d5cab1866874d",
+          "missing_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1868367d5c0f40d22e15",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "allusion",
+              "庄周梦蝶"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18d2367d5c0f40d230df",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "imagery",
+              "落花"
+            ],
+            [
+              "theme",
+              "山水田园"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a19fb367d5c0f40d238ae",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1866367d5c0f40d22e0c",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1817367d5c0f40d22bf6",
+          "missing_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "旷达"
+            ],
+            [
+              "imagery",
+              "落花"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1430367d5cab18668600",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "imagery",
+              "落花"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a144e367d5cab186686cc",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "imagery",
+              "落花"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1802367d5c0f40d22b71",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ],
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1476367d5cab186687d5",
+          "missing_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "离别"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1877367d5c0f40d22e79",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        }
+      ]
+    }
+  }
+}

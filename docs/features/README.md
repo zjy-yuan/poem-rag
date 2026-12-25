@@ -62,6 +62,8 @@ docs/features/20260925-hybrid-retrieval-baseline.md
 39. `20260927-domain-label-annotation-workspace.md`
 40. `20261016-domain-label-independent-review.md`
 41. `20261017-domain-label-gold-v2-freeze.md`
+42. [领域标签离线预测与评估](20261211-domain-label-offline-prediction.md)
+43. [领域标签小批待审试点](20261211-domain-label-review-pilot.md)
 
 ## 2. 模板
 

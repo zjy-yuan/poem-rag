@@ -14,6 +14,7 @@ from app.db.session import create_database_engine, create_session_factory
 from app.evaluation.domain_label_gold import (
     DomainLabelGoldEvaluator,
     _metric_from_counts,
+    build_domain_label_metrics,
 )
 from app.models.domain_label import (
     DomainLabel,
@@ -304,7 +305,7 @@ def test_build_metrics_computes_micro_macro_and_skips_empty_dimensions() -> None
         "emotion": {("a", 3), ("a", 4)},
     }
 
-    summary = DomainLabelGoldEvaluator._build_metrics(gold, predicted)
+    summary = build_domain_label_metrics(gold, predicted)
 
     assert summary.macro_dimension_count == 2
     assert summary.micro.true_positive == 2

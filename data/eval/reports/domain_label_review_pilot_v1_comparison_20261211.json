@@ -1,0 +1,965 @@
+{
+  "version": "domain-label-review-pilot-v1-comparison",
+  "manifest_sha256": "cc9d49f052abd49a7bbf4a6ebdb894779e05e544de9c011910a81eeb8a758fc4",
+  "blind_sheet_sha256": "c2bbf1fdc2de176cda24b426c884ad69a8521f9149e4f62dd489feb71bec0baa",
+  "annotation_sha256": "d4e26e85dafe60f41b72da7cda0977bb9c92cde27e18060e3af996a8de1344b3",
+  "annotation": {
+    "record_count": 8,
+    "reviewed_record_count": 8,
+    "pending_record_count": 0,
+    "label_count": 14,
+    "critical_label_count": 7,
+    "dimension_counts": {
+      "imagery": 5,
+      "emotion": 6,
+      "theme": 2,
+      "allusion": 1
+    },
+    "pending_external_ids": []
+  },
+  "severity_rules": "domain-label-gold-v2-critical-pattern-membership",
+  "classification_key": [
+    "external_id",
+    "dimension",
+    "canonical_name"
+  ],
+  "reference_note": "Single independent human annotation round. Evidence stores full cited lines with separate spans for noncontiguous lines.",
+  "v4_pro": {
+    "batch_version": "pred-v1-2776c34b9051510ca43f",
+    "raw_report_sha256": "39bb5beee9578577d313d7323c065b290d8d7d95d98c91eb44426709cb66b1bc",
+    "score": {
+      "scored_records": 8,
+      "metrics": {
+        "micro": {
+          "true_positive": 10,
+          "false_positive": 6,
+          "false_negative": 4,
+          "gold_count": 14,
+          "predicted_count": 16,
+          "precision": 0.625,
+          "recall": 0.714286,
+          "f1": 0.666667
+        },
+        "macro": {
+          "true_positive": 10,
+          "false_positive": 6,
+          "false_negative": 4,
+          "gold_count": 14,
+          "predicted_count": 16,
+          "precision": 0.6,
+          "recall": 0.825,
+          "f1": 0.669697
+        },
+        "macro_dimension_count": 4,
+        "dimensions": {
+          "imagery": {
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 1,
+            "gold_count": 5,
+            "predicted_count": 5,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "dimension": "imagery"
+          },
+          "emotion": {
+            "true_positive": 3,
+            "false_positive": 2,
+            "false_negative": 3,
+            "gold_count": 6,
+            "predicted_count": 5,
+            "precision": 0.6,
+            "recall": 0.5,
+            "f1": 0.545455,
+            "dimension": "emotion"
+          },
+          "theme": {
+            "true_positive": 2,
+            "false_positive": 2,
+            "false_negative": 0,
+            "gold_count": 2,
+            "predicted_count": 4,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "dimension": "theme"
+          },
+          "allusion": {
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 0,
+            "gold_count": 1,
+            "predicted_count": 2,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "dimension": "allusion"
+          }
+        }
+      },
+      "critical_gold_count": 7,
+      "critical_missing_count": 1,
+      "critical_missing_rate": 0.142857,
+      "differences": [
+        {
+          "external_id": "5b9a1433367d5cab18668619",
+          "missing_labels": [
+            [
+              "imagery",
+              "杨柳"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "imagery",
+              "杨柳"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a120b367d5c5b84062a94",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a143f367d5cab18668664",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1470367d5cab186687ab",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18c6367d5c0f40d2308a",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "离别"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ],
+            [
+              "theme",
+              "边塞"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18af367d5c0f40d22ff2",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a17d8367d5c0f40d22a53",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1448367d5cab186686a0",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "allusion",
+              "霸王别姬"
+            ],
+            [
+              "imagery",
+              "落花"
+            ]
+          ],
+          "missing_critical_labels": []
+        }
+      ]
+    },
+    "evidence_quote_error_count": 0,
+    "candidate_triage_counts": {
+      "matched_label_and_lines": 9,
+      "extra_label": 6,
+      "evidence_coverage_difference": 1
+    },
+    "candidates": [
+      {
+        "candidate_ref": "2.1",
+        "external_id": "5b9a120b367d5c5b84062a94",
+        "dimension": "allusion",
+        "name": "庄周梦蝶",
+        "predicted_lines": [
+          2
+        ],
+        "annotation_lines": [
+          2
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "2.2",
+        "external_id": "5b9a120b367d5c5b84062a94",
+        "dimension": "imagery",
+        "name": "月",
+        "predicted_lines": [
+          3
+        ],
+        "annotation_lines": [
+          3
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "5.1",
+        "external_id": "5b9a18c6367d5c0f40d2308a",
+        "dimension": "theme",
+        "name": "羁旅",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [],
+        "recommendation": "extra_label",
+        "human_decision": "rejected",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "5.2",
+        "external_id": "5b9a18c6367d5c0f40d2308a",
+        "dimension": "theme",
+        "name": "边塞",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [],
+        "recommendation": "extra_label",
+        "human_decision": "rejected",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "5.3",
+        "external_id": "5b9a18c6367d5c0f40d2308a",
+        "dimension": "emotion",
+        "name": "离别",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [],
+        "recommendation": "extra_label",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "6.1",
+        "external_id": "5b9a18af367d5c0f40d22ff2",
+        "dimension": "imagery",
+        "name": "流水",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [
+          1
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "6.2",
+        "external_id": "5b9a18af367d5c0f40d22ff2",
+        "dimension": "imagery",
+        "name": "落花",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [
+          1
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "6.3",
+        "external_id": "5b9a18af367d5c0f40d22ff2",
+        "dimension": "emotion",
+        "name": "旷达",
+        "predicted_lines": [
+          3
+        ],
+        "annotation_lines": [],
+        "recommendation": "extra_label",
+        "human_decision": "rejected",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "6.4",
+        "external_id": "5b9a18af367d5c0f40d22ff2",
+        "dimension": "theme",
+        "name": "山水田园",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [
+          1
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "7.1",
+        "external_id": "5b9a17d8367d5c0f40d22a53",
+        "dimension": "imagery",
+        "name": "流水",
+        "predicted_lines": [
+          2
+        ],
+        "annotation_lines": [
+          2
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "7.2",
+        "external_id": "5b9a17d8367d5c0f40d22a53",
+        "dimension": "emotion",
+        "name": "离别",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [
+          1,
+          2
+        ],
+        "recommendation": "evidence_coverage_difference",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "8.1",
+        "external_id": "5b9a1448367d5cab186686a0",
+        "dimension": "theme",
+        "name": "中秋",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [
+          1
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "8.2",
+        "external_id": "5b9a1448367d5cab186686a0",
+        "dimension": "imagery",
+        "name": "落花",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [],
+        "recommendation": "extra_label",
+        "human_decision": "rejected",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "8.3",
+        "external_id": "5b9a1448367d5cab186686a0",
+        "dimension": "allusion",
+        "name": "霸王别姬",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [],
+        "recommendation": "extra_label",
+        "human_decision": "rejected",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "8.4",
+        "external_id": "5b9a1448367d5cab186686a0",
+        "dimension": "emotion",
+        "name": "思乡",
+        "predicted_lines": [
+          1
+        ],
+        "annotation_lines": [
+          1
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      },
+      {
+        "candidate_ref": "8.5",
+        "external_id": "5b9a1448367d5cab186686a0",
+        "dimension": "emotion",
+        "name": "孤独",
+        "predicted_lines": [
+          3
+        ],
+        "annotation_lines": [
+          3
+        ],
+        "recommendation": "matched_label_and_lines",
+        "human_decision": "accepted_as_is",
+        "active_review_seconds": null
+      }
+    ],
+    "human_review_summary": {
+      "accepted_as_is": 11,
+      "accepted_with_changes": 0,
+      "rejected": 5,
+      "reviewer_estimated_seconds_per_candidate": 30,
+      "estimated_total_minutes": 8
+    }
+  },
+  "rules": {
+    "raw_report_sha256": "b44241b5e6d7774da085bcd5f27ff8ba17c6e6c3d6cf4a8e8eafedf62db637da",
+    "score": {
+      "scored_records": 8,
+      "metrics": {
+        "micro": {
+          "true_positive": 3,
+          "false_positive": 0,
+          "false_negative": 11,
+          "gold_count": 14,
+          "predicted_count": 3,
+          "precision": 1.0,
+          "recall": 0.214286,
+          "f1": 0.352942
+        },
+        "macro": {
+          "true_positive": 3,
+          "false_positive": 0,
+          "false_negative": 11,
+          "gold_count": 14,
+          "predicted_count": 3,
+          "precision": 0.5,
+          "recall": 0.225,
+          "f1": 0.309524
+        },
+        "macro_dimension_count": 4,
+        "dimensions": {
+          "imagery": {
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 3,
+            "gold_count": 5,
+            "predicted_count": 2,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.571429,
+            "dimension": "imagery"
+          },
+          "emotion": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 6,
+            "gold_count": 6,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "dimension": "emotion"
+          },
+          "theme": {
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 1,
+            "gold_count": 2,
+            "predicted_count": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.666667,
+            "dimension": "theme"
+          },
+          "allusion": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "gold_count": 1,
+            "predicted_count": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "dimension": "allusion"
+          }
+        }
+      },
+      "critical_gold_count": 7,
+      "critical_missing_count": 4,
+      "critical_missing_rate": 0.571429,
+      "differences": [
+        {
+          "external_id": "5b9a1433367d5cab18668619",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a120b367d5c5b84062a94",
+          "missing_labels": [
+            [
+              "allusion",
+              "庄周梦蝶"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a143f367d5cab18668664",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1470367d5cab186687ab",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18c6367d5c0f40d2308a",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18af367d5c0f40d22ff2",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ],
+            [
+              "imagery",
+              "流水"
+            ],
+            [
+              "imagery",
+              "落花"
+            ],
+            [
+              "theme",
+              "山水田园"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "imagery",
+              "流水"
+            ],
+            [
+              "imagery",
+              "落花"
+            ],
+            [
+              "theme",
+              "山水田园"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a17d8367d5c0f40d22a53",
+          "missing_labels": [
+            [
+              "emotion",
+              "离别"
+            ],
+            [
+              "imagery",
+              "流水"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "imagery",
+              "流水"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a1448367d5cab186686a0",
+          "missing_labels": [
+            [
+              "emotion",
+              "孤独"
+            ],
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        }
+      ]
+    }
+  },
+  "flash_successful_scope": {
+    "raw_report_sha256": "6d069c4b66537d3521731deb5d08add7867f6f7f1b52f8dcc3f06e63f70a093f",
+    "omitted_failures": [
+      {
+        "external_id": "5b9a1433367d5cab18668619",
+        "error": "HTTP 503"
+      },
+      {
+        "external_id": "5b9a120b367d5c5b84062a94",
+        "error": "HTTP 503"
+      },
+      {
+        "external_id": "5b9a143f367d5cab18668664",
+        "error": "HTTP 503"
+      },
+      {
+        "external_id": "5b9a1470367d5cab186687ab",
+        "error": "MODEL_TIMEOUT"
+      }
+    ],
+    "flash": {
+      "scored_records": 4,
+      "metrics": {
+        "micro": {
+          "true_positive": 4,
+          "false_positive": 3,
+          "false_negative": 6,
+          "gold_count": 10,
+          "predicted_count": 7,
+          "precision": 0.571429,
+          "recall": 0.4,
+          "f1": 0.470588
+        },
+        "macro": {
+          "true_positive": 4,
+          "false_positive": 3,
+          "false_negative": 6,
+          "gold_count": 10,
+          "predicted_count": 7,
+          "precision": 0.666667,
+          "recall": 0.411111,
+          "f1": 0.490476
+        },
+        "macro_dimension_count": 3,
+        "dimensions": {
+          "imagery": {
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 2,
+            "gold_count": 3,
+            "predicted_count": 2,
+            "precision": 0.5,
+            "recall": 0.333333,
+            "f1": 0.4,
+            "dimension": "imagery"
+          },
+          "emotion": {
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 3,
+            "gold_count": 5,
+            "predicted_count": 2,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.571429,
+            "dimension": "emotion"
+          },
+          "theme": {
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 1,
+            "gold_count": 2,
+            "predicted_count": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "dimension": "theme"
+          },
+          "allusion": {
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 0,
+            "gold_count": 0,
+            "predicted_count": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "dimension": "allusion"
+          }
+        }
+      },
+      "critical_gold_count": 5,
+      "critical_missing_count": 3,
+      "critical_missing_rate": 0.6,
+      "differences": [
+        {
+          "external_id": "5b9a18c6367d5c0f40d2308a",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "theme",
+              "羁旅"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18af367d5c0f40d22ff2",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ],
+            [
+              "imagery",
+              "流水"
+            ],
+            [
+              "theme",
+              "山水田园"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "allusion",
+              "庄周梦蝶"
+            ]
+          ],
+          "missing_critical_labels": [
+            [
+              "imagery",
+              "流水"
+            ],
+            [
+              "theme",
+              "山水田园"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a17d8367d5c0f40d22a53",
+          "missing_labels": [
+            [
+              "imagery",
+              "流水"
+            ]
+          ],
+          "extra_labels": [],
+          "missing_critical_labels": [
+            [
+              "imagery",
+              "流水"
+            ]
+          ]
+        },
+        {
+          "external_id": "5b9a1448367d5cab186686a0",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "imagery",
+              "落花"
+            ]
+          ],
+          "missing_critical_labels": []
+        }
+      ]
+    },
+    "v4_pro": {
+      "scored_records": 4,
+      "metrics": {
+        "micro": {
+          "true_positive": 8,
+          "false_positive": 6,
+          "false_negative": 2,
+          "gold_count": 10,
+          "predicted_count": 14,
+          "precision": 0.571429,
+          "recall": 0.8,
+          "f1": 0.666667
+        },
+        "macro": {
+          "true_positive": 8,
+          "false_positive": 6,
+          "false_negative": 2,
+          "gold_count": 10,
+          "predicted_count": 14,
+          "precision": 0.616667,
+          "recall": 0.866667,
+          "f1": 0.707937
+        },
+        "macro_dimension_count": 3,
+        "dimensions": {
+          "imagery": {
+            "true_positive": 3,
+            "false_positive": 1,
+            "false_negative": 0,
+            "gold_count": 3,
+            "predicted_count": 4,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857143,
+            "dimension": "imagery"
+          },
+          "emotion": {
+            "true_positive": 3,
+            "false_positive": 2,
+            "false_negative": 2,
+            "gold_count": 5,
+            "predicted_count": 5,
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6,
+            "dimension": "emotion"
+          },
+          "theme": {
+            "true_positive": 2,
+            "false_positive": 2,
+            "false_negative": 0,
+            "gold_count": 2,
+            "predicted_count": 4,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "dimension": "theme"
+          },
+          "allusion": {
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 0,
+            "gold_count": 0,
+            "predicted_count": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "dimension": "allusion"
+          }
+        }
+      },
+      "critical_gold_count": 5,
+      "critical_missing_count": 0,
+      "critical_missing_rate": 0.0,
+      "differences": [
+        {
+          "external_id": "5b9a18c6367d5c0f40d2308a",
+          "missing_labels": [
+            [
+              "emotion",
+              "思乡"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "离别"
+            ],
+            [
+              "theme",
+              "羁旅"
+            ],
+            [
+              "theme",
+              "边塞"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a18af367d5c0f40d22ff2",
+          "missing_labels": [
+            [
+              "emotion",
+              "伤春"
+            ]
+          ],
+          "extra_labels": [
+            [
+              "emotion",
+              "旷达"
+            ]
+          ],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a17d8367d5c0f40d22a53",
+          "missing_labels": [],
+          "extra_labels": [],
+          "missing_critical_labels": []
+        },
+        {
+          "external_id": "5b9a1448367d5cab186686a0",
+          "missing_labels": [],
+          "extra_labels": [
+            [
+              "allusion",
+              "霸王别姬"
+            ],
+            [
+              "imagery",
+              "落花"
+            ]
+          ],
+          "missing_critical_labels": []
+        }
+      ]
+    }
+  }
+}

@@ -29,6 +29,7 @@ class DeepSeekChatProvider(ChatModelPort):
         model: str,
         timeout_seconds: float = 60.0,
         client: httpx.AsyncClient | None = None,
+        thinking: bool | None = None,
     ) -> None:
         if not api_key.strip():
             raise ValueError("DeepSeek API Key 未配置")
@@ -39,6 +40,7 @@ class DeepSeekChatProvider(ChatModelPort):
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
         self._model = model
+        self._thinking = thinking
         self._owns_client = client is None
         self._client = client or httpx.AsyncClient(timeout=timeout_seconds)
 
@@ -73,6 +75,8 @@ class DeepSeekChatProvider(ChatModelPort):
         }
         if response_format is not None:
             request_payload["response_format"] = {"type": response_format}
+        if self._thinking is not None:
+            request_payload["thinking"] = {"type": "enabled" if self._thinking else "disabled"}
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
@@ -124,6 +128,8 @@ class DeepSeekChatProvider(ChatModelPort):
             "stream": True,
             "max_tokens": max_output_tokens,
         }
+        if self._thinking is not None:
+            payload["thinking"] = {"type": "enabled" if self._thinking else "disabled"}
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",

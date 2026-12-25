@@ -237,6 +237,7 @@ class DomainLabelRepository:
         poem_version_id: int,
         label_id: int,
         origin_ref: str,
+        for_update: bool = False,
     ) -> PoemVersionDomainLabel | None:
         statement = (
             select(PoemVersionDomainLabel)
@@ -247,6 +248,8 @@ class DomainLabelRepository:
             )
             .options(*self._assignment_options())
         )
+        if for_update:
+            statement = statement.with_for_update()
         result = await self.session.execute(statement)
         return result.scalar_one_or_none()
 
@@ -255,6 +258,7 @@ class DomainLabelRepository:
         poem_id: int,
         *,
         public_only: bool = False,
+        for_update: bool = False,
     ) -> PoemVersion | None:
         filters: list[object] = [
             Poem.id == poem_id,
@@ -269,6 +273,8 @@ class DomainLabelRepository:
                 ]
             )
         statement = select(PoemVersion).join(Poem).where(*filters)
+        if for_update:
+            statement = statement.with_for_update()
         result = await self.session.execute(statement)
         return result.scalar_one_or_none()
 

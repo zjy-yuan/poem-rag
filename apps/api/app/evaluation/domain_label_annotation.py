@@ -18,8 +18,6 @@ from app.schemas.domain_label_sampling import (
     DomainLabelSamplingRecord,
 )
 
-ANNOTATION_DRAFT_VERSION = "domain-label-gold-v2-annotation"
-
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -53,7 +51,7 @@ class DomainLabelAnnotationWorkspace:
 
     def create_draft(self) -> DomainLabelAnnotationDraft:
         return DomainLabelAnnotationDraft(
-            version=ANNOTATION_DRAFT_VERSION,
+            version=f"{self.manifest.version.removesuffix('-sampling')}-annotation",
             source_manifest_version=self.manifest.version,
             source_manifest_sha256=self.manifest_sha256,
             source_manifest_generated_at=self.manifest.generated_at,
@@ -119,14 +117,16 @@ class DomainLabelAnnotationWorkspace:
             pending_external_ids=pending_external_ids,
         )
 
-    def export_review_markdown(self) -> str:
+    def export_review_markdown(
+        self, annotation_path: Path = Path("data/eval/domain_label_gold_v2_annotation.json")
+    ) -> str:
         lines = [
             "# 领域标签独立人工盲标审阅稿",
             "",
             f"> 采样清单：`{self.manifest.version}`",
             f"> 清单 SHA-256：`{self.manifest_sha256}`",
             f"> 清单生成时间：`{self.manifest.generated_at.isoformat()}`",
-            "> 标注文件：`data/eval/domain_label_gold_v2_annotation.json`",
+            f"> 标注文件：`{annotation_path.as_posix()}`",
             "",
             "只依据每首作品正文中的直接证据填写标签；作品常识、作者生平、模型记忆和",
             "检索预测都不能替代正文证据。空行计入行号，`line_start` 与 `line_end`",

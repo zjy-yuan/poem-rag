@@ -1,0 +1,261 @@
+{
+  "version": "domain-label-review-pilot-v1-annotation",
+  "source_manifest_version": "domain-label-review-pilot-v1-sampling",
+  "source_manifest_sha256": "cc9d49f052abd49a7bbf4a6ebdb894779e05e544de9c011910a81eeb8a758fc4",
+  "source_manifest_generated_at": "2026-12-11T04:27:14.310897Z",
+  "status": "ready_for_review",
+  "records": [
+    {
+      "external_id": "5b9a1433367d5cab18668619",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "imagery",
+          "name": "杨柳",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "最是一年春好处，绝胜烟柳满皇都。",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ]
+        }
+      ],
+      "review_note": "L2“烟柳”直接对应杨柳意象。虽然正文描写春景，但没有明确的伤春情绪。"
+    },
+    {
+      "external_id": "5b9a120b367d5c5b84062a94",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "imagery",
+          "name": "月",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "沧海月明珠有泪，蓝田日暖玉生烟。",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ]
+        },
+        {
+          "dimension": "allusion",
+          "name": "庄周梦蝶",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ]
+        }
+      ],
+      "review_note": "L2“庄生晓梦迷蝴蝶”直接对应庄周梦蝶典故。L3“沧海月明”对应月意象。“惘然”表达惆怅，但不直接对应现有受控情绪标签。"
+    },
+    {
+      "external_id": "5b9a143f367d5cab18668664",
+      "annotation_status": "reviewed",
+      "labels": [],
+      "review_note": "正文出现北风、雪、灯等意象，但均不在受控意象列表中。“岁除”不等于中秋，不能标注中秋主题。"
+    },
+    {
+      "external_id": "5b9a1470367d5cab186687ab",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "emotion",
+          "name": "孤独",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "我欲于谁论许事，舍南舍北鹁鸠喧。",
+              "line_start": 8,
+              "line_end": 8
+            }
+          ]
+        }
+      ],
+      "review_note": "L8“我欲于谁论许事”体现无人可以倾诉、交流的孤独感。正文虽然提及汨罗、屈原，但不属于给定的两项受控典故。端午也不属于给定主题标签。"
+    },
+    {
+      "external_id": "5b9a18c6367d5c0f40d2308a",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "emotion",
+          "name": "思乡",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "江南忆，路遥信难传。吴越山峦迷战雾，秣陵城畔起烽烟。",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "evidence_text": "牵挂自年年。",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ]
+        }
+      ],
+      "review_note": "L1“江南忆，路遥信难传”与L3“牵挂自年年”共同体现对远方江南的持续思念，归入思乡。没有足够证据将其进一步归为羁旅。"
+    },
+    {
+      "external_id": "5b9a18af367d5c0f40d22ff2",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "imagery",
+          "name": "流水",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "石上淙淙，晚来泉壑飞花少。碧峰盘绕，松竹知归鸟。",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        {
+          "dimension": "imagery",
+          "name": "落花",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "石上淙淙，晚来泉壑飞花少。碧峰盘绕，松竹知归鸟。",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        {
+          "dimension": "emotion",
+          "name": "伤春",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "石上淙淙，晚来泉壑飞花少。碧峰盘绕，松竹知归鸟。",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "evidence_text": "闲话维摩，闲对茶烟袅。春悄悄，梦痕鸿爪，一并消磨了。",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ]
+        },
+        {
+          "dimension": "theme",
+          "name": "山水田园",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "石上淙淙，晚来泉壑飞花少。碧峰盘绕，松竹知归鸟。",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "L1“石上淙淙”“泉壑”体现山泉流水；“飞花少”按花瓣飘落理解，归入落花。L1与L3的“飞花少”“春悄悄”共同表现春景消退及惜春情绪。L3“鸿爪”不等于鸿雁意象；“维摩”不属于给定典故。"
+    },
+    {
+      "external_id": "5b9a17d8367d5c0f40d22a53",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "imagery",
+          "name": "流水",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "君泪盈，妾泪盈，罗带同心结未成，江边潮已平。",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ]
+        },
+        {
+          "dimension": "emotion",
+          "name": "离别",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "吴山青，越山青，两岸青山相送迎，争忍有离情？",
+              "line_start": 1,
+              "line_end": 1
+            },
+            {
+              "evidence_text": "君泪盈，妾泪盈，罗带同心结未成，江边潮已平。",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ]
+        }
+      ],
+      "review_note": "L1“相送迎，争忍有离情”直接表达离别。L2“江边潮已平”将江潮作为流水类水流意象。青山虽属于自然景物，但作品没有明确的山水田园主题。"
+    },
+    {
+      "external_id": "5b9a1448367d5cab186686a0",
+      "annotation_status": "reviewed",
+      "labels": [
+        {
+          "dimension": "emotion",
+          "name": "思乡",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "小住京华，早又是，中秋佳节。为篱下，黄花开遍，秋容如拭。四面歌残终破楚，八年风味徒思浙。苦将侬，强派作蛾眉，殊未屑！(徒思浙 一作：独思浙，蛾眉 一作：娥眉)",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        },
+        {
+          "dimension": "emotion",
+          "name": "孤独",
+          "severity": "normal",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "身不得，男儿列。心却比，男儿烈！算平生肝胆，因人常热。俗子胸襟谁识我？英雄末路当磨折。莽红尘，何处觅知音？青衫湿！(俗子 一作：俗夫，磨折 一作：折磨)",
+              "line_start": 3,
+              "line_end": 3
+            }
+          ]
+        },
+        {
+          "dimension": "theme",
+          "name": "中秋",
+          "severity": "critical",
+          "note": null,
+          "evidence": [
+            {
+              "evidence_text": "小住京华，早又是，中秋佳节。为篱下，黄花开遍，秋容如拭。四面歌残终破楚，八年风味徒思浙。苦将侬，强派作蛾眉，殊未屑！(徒思浙 一作：独思浙，蛾眉 一作：娥眉)",
+              "line_start": 1,
+              "line_end": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "- L1“中秋佳节”直接对应中秋主题；“徒思浙”体现思乡。L3“何处觅知音？青衫湿”体现孤独。L1“四面歌残终破楚”可以联系到四面楚歌典故，但给定受控标签是霸王别姬，二者不能直接等同，因此不标。"
+    }
+  ]
+}
