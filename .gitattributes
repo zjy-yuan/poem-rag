@@ -1,0 +1,7 @@
+# These frozen inputs are bound by byte-level SHA-256 in the review and evaluation records.
+data/eval/domain_label_gold_v2.json text eol=crlf
+data/eval/domain_label_gold_v2_sampling.json text eol=crlf
+data/eval/domain_label_gold_v2_annotation.json text eol=crlf
+data/eval/domain_label_gold_v2_review.json text eol=crlf
+data/eval/domain_label_review_pilot_v1_sampling.json text eol=crlf
+data/eval/domain_label_review_pilot_v1_annotation.json text eol=lf
